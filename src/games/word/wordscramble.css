@@ -1,0 +1,14 @@
+.ws2-card { max-width: 560px; margin: 0 auto; min-height: 300px; display: flex; flex-direction: column; justify-content: center; }
+.ws2-letters { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.ws2-letters span { width: clamp(32px, 9vw, 46px); height: clamp(40px, 11vw, 54px); display: inline-flex; align-items: center; justify-content: center; background: var(--surface3); border-radius: 10px; font-weight: 900; font-size: clamp(1.2rem, 5vw, 1.6rem); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.3); animation: popIn 0.25s; }
+.ws2-timer { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+.ws2-timer div { height: 100%; background: linear-gradient(90deg, #f59e0b, #ef4444); transition: width 1s linear; }
+.ws2-input { width: 220px; text-align: center; letter-spacing: 0.2em; font-weight: 800; font-size: 1.3rem; text-transform: uppercase; }
+.ws2-hints { display: flex; flex-direction: column; gap: 4px; color: var(--accent-2); }
+.ws2-result { display: flex; flex-direction: column; gap: 6px; align-items: center; font-weight: 700; }
+.ws2-result.ok { color: var(--good); }
+.ws2-result.bad { color: var(--bad); }
+.ws2-answer { font-size: 1.8rem; letter-spacing: 0.15em; color: var(--text); }
+.ag-chip { padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; }
+.ag-chip.ok { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+.ag-chip.bad { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }

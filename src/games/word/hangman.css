@@ -1,0 +1,19 @@
+.hm-layout { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.hm-svg { width: 220px; max-width: 60vw; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); padding: 8px; }
+.hm-part { animation: popIn 0.25s; transform-origin: center; transform-box: fill-box; }
+.hm-main { flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.hm-cat { color: var(--muted); }
+.hm-clue { background: var(--surface2); border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; }
+.hm-word { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.hm-letter { width: clamp(26px, 7vw, 40px); height: clamp(36px, 9vw, 50px); border-bottom: 4px solid #8b93c9; display: flex; align-items: center; justify-content: center; font-size: clamp(1.3rem, 5vw, 2rem); font-weight: 900; }
+.hm-letter.shown { animation: popIn 0.2s; }
+.hm-letter.missed { color: var(--bad); }
+.hm-keys { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; width: 100%; max-width: 460px; }
+.hm-key { height: 44px; border: 0; border-radius: 8px; background: var(--surface3); color: var(--text); font-weight: 800; cursor: pointer; touch-action: manipulation; }
+.hm-key:hover:not(:disabled) { background: var(--accent); }
+.hm-key.ok { background: #166534; }
+.hm-key.no { background: #3f1d1d; color: #7f5454; }
+.hm-key:disabled { cursor: default; }
+.hm-result { display: flex; gap: 12px; align-items: center; font-weight: 800; flex-wrap: wrap; justify-content: center; }
+.hm-result.won { color: var(--good); }
+.hm-result.lost { color: var(--bad); }

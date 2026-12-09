@@ -1,0 +1,26 @@
+.chess-layout { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
+.chess-board-wrap { flex: 1 1 420px; max-width: 560px; }
+.chess-board { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); aspect-ratio: 1; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); border: 4px solid #3b2f6e; }
+.sq { position: relative; border: 0; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; touch-action: manipulation; }
+.sq.light { background: #e9e3ff; }
+.sq.dark { background: #8a76d8; }
+.sq.last.light { background: #f6eaa0; }
+.sq.last.dark { background: #c9b75a; }
+.sq.sel { box-shadow: inset 0 0 0 4px #22d3ee; }
+.sq.check { background: radial-gradient(circle, #ef4444 20%, rgba(239, 68, 68, 0.2) 70%) !important; }
+.pc { font-size: clamp(1.6rem, 8.5vw, 3.2rem); line-height: 1; user-select: none; }
+.pc.w { color: #fff; text-shadow: 0 0 2px #000, 0 0 1px #000, 0 2px 3px rgba(0, 0, 0, 0.5); -webkit-text-stroke: 1px #222; }
+.pc.b { color: #1c1530; text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3); }
+.dot { position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(15, 18, 32, 0.35); }
+.cap-ring { position: absolute; inset: 6%; border-radius: 50%; border: 4px solid rgba(239, 68, 68, 0.7); }
+.coord { position: absolute; font-size: 0.6rem; font-weight: 700; color: rgba(30, 20, 70, 0.7); }
+.coord.rank { top: 2px; left: 3px; }
+.coord.file { bottom: 1px; right: 3px; }
+.chess-captured { min-height: 26px; font-size: 1.2rem; color: var(--muted); letter-spacing: -2px; padding: 2px 4px; }
+.chess-side { flex: 0 1 260px; min-width: 220px; max-height: 560px; overflow: auto; }
+.chess-moves { margin: 8px 0 0; padding-left: 28px; font-family: var(--mono); font-size: 0.9rem; }
+.chess-moves li { padding: 2px 0; }
+.chess-moves li span { display: inline-block; min-width: 72px; }
+.chess-result { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; color: var(--good); }
+.promo-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; width: 72px; height: 72px; cursor: pointer; }
+.promo-btn:hover { background: var(--accent); }

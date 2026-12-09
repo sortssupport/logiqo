@@ -1,0 +1,2 @@
+# PlayHub ads.txt — replace with your publisher line after AdSense approval:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

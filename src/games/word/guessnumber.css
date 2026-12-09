@@ -1,0 +1,16 @@
+.gn-card { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.gn-bar { position: relative; height: 20px; background: #3f1d1d; border-radius: 10px; overflow: hidden; }
+.gn-window { position: absolute; top: 0; bottom: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: left 0.3s, width 0.3s; }
+.gn-mark { position: absolute; top: 0; bottom: 0; width: 3px; background: #fff; }
+.gn-mark.win { background: var(--good); width: 5px; }
+.gn-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.82rem; margin-top: 6px; gap: 8px; }
+.gn-input { width: 140px; font-size: 1.5rem; text-align: center; }
+.gn-hint { text-align: center; font-size: 1.1rem; }
+.gn-history { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.gn-chip { padding: 4px 10px; border-radius: 999px; background: var(--surface2); font-weight: 700; font-variant-numeric: tabular-nums; }
+.gn-chip.low { color: #93c5fd; }
+.gn-chip.high { color: #fca5a5; }
+.gn-chip.win { background: #14532d; color: #86efac; }
+.gn-result { display: flex; flex-direction: column; gap: 10px; align-items: center; font-weight: 800; text-align: center; }
+.gn-result.won { color: var(--good); }
+.gn-result.lost { color: var(--bad); }

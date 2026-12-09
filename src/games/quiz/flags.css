@@ -1,0 +1,16 @@
+.flag-stage { display: flex; justify-content: center; padding: 8px 0; }
+.flag-big {
+  width: min(100%, 360px); height: auto; max-height: 240px;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45));
+}
+.flag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+.flag-card {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px;
+  background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  color: var(--text); font: inherit; cursor: pointer; text-align: center;
+}
+.flag-card:hover { border-color: var(--accent); }
+.flag-card.static { cursor: default; }
+.flag-img { width: 100%; height: 72px; }
+.flag-name { font-weight: 700; font-size: 0.92rem; }
+.flag-sub { font-size: 0.75rem; color: var(--muted); }

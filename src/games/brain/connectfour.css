@@ -1,0 +1,12 @@
+.c4-board { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding: 10px; background: radial-gradient(circle at 30% 0%, rgba(255, 255, 255, 0.22), transparent 50%), linear-gradient(160deg, #4f6ef7, #2b3fc2 55%, #1d2a8f); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 24px; max-width: 560px; margin: 0 auto; box-shadow: var(--shadow), 0 0 50px -14px #4f6ef7, inset 0 2px 0 rgba(255, 255, 255, 0.2), inset 0 -6px 0 rgba(0, 0, 0, 0.18); overflow: hidden; }
+.c4-col { display: grid; grid-template-rows: repeat(6, 1fr); gap: 6px; background: transparent; border: 0; padding: 4px 0; border-radius: 10px; cursor: pointer; touch-action: manipulation; }
+.c4-col:disabled { cursor: default; }
+.c4-col.hover { background: rgba(255, 255, 255, 0.12); }
+.c4-hole { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 30%, #0b0d1a, #161a33); box-shadow: inset 0 5px 8px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 255, 255, 0.18); position: relative; }
+.c4-disc { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 -4px 6px rgba(0, 0, 0, 0.3), inset 0 0 0 4px rgba(255, 255, 255, 0.12); }
+.c4-disc.p1 { background: radial-gradient(circle at 35% 30%, #fca5a5, #dc2626 60%, #991b1b); }
+.c4-disc.p2 { background: radial-gradient(circle at 35% 30%, #fef9c3, #facc15 60%, #a16207); }
+.c4-disc.drop { animation: c4Drop 0.35s cubic-bezier(0.5, 0, 0.75, 0); }
+@keyframes c4Drop { from { transform: translateY(var(--fall)); } to { transform: translateY(0); } }
+.c4-disc.win { box-shadow: 0 0 0 4px #fff, 0 0 18px #fff; animation: c4Win 0.6s infinite alternate; }
+@keyframes c4Win { to { filter: brightness(1.4); } }

@@ -1,0 +1,116 @@
+# PlayHub — SEO + AdSense + Responsive Delivery Report
+
+Date: 10 December 2026  
+Build: `npm run typecheck` · `npm test` (87 passed) · `npm run build` — success
+
+## 1. SEO implementation report
+
+- Runtime SEO via `src/lib/seo.ts`: unique title, description, canonical, Open Graph, Twitter cards, robots.
+- Per-game SEO copy in `src/data/seoContent.ts` (unique titles, descriptions, intros, how-to, rules, tips, FAQs for all 50 games).
+- Game pages render crawlable content sections below gameplay (`GameSeoSections`).
+- Sitewide + page JSON-LD: Organization, WebSite (+ SearchAction), BreadcrumbList, VideoGame (no fake ratings), FAQPage when FAQs exist.
+- Clean URLs: `/`, `/games`, `/games/:slug` (existing slugs preserved), `/category/{arcade|puzzle|brain|word|quiz}`, legal pages.
+- Legacy `/?cat=Arcade` redirects to `/category/arcade`.
+- Existing game slugs unchanged (e.g. `/games/snake`, `/games/flap-glider`).
+
+## 2. Sitemap and robots.txt status
+
+- Build emits `dist/sitemap.xml` with home, `/games`, 5 categories, 50 games, about, privacy, terms, contact (**61 URLs**).
+- `dist/robots.txt`: `Allow: /`, `Disallow: /404`, Sitemap absolute URL from `SITE_URL` / `VITE_SITE_URL`.
+- Default origin: `https://playhub.example.com` — set real domain before Search Console submission.
+
+## 3. Metadata verification
+
+| Surface | Title / description | Canonical | OG / Twitter |
+|---------|---------------------|-----------|--------------|
+| Home | Unique free-games targeting | `/` | Yes |
+| `/games` | All-games listing | `/games` | Yes |
+| Categories | Keyword-aware per category | `/category/...` | Yes |
+| Each game | Unique from `seoContent` | `/games/:slug` | Yes |
+| Legal | Unique | Matching path | Yes |
+| 404 | noindex | `/404` | Yes |
+
+## 4. Structured data verification
+
+- Implemented as JSON-LD in document head (runtime).
+- No AggregateRating / Review markup.
+- Validate after deploy with [Rich Results Test](https://search.google.com/test/rich-results) on sample game + home URLs (requires public HTTPS host).
+
+## 5. Google AdSense integration status
+
+- Central config: `src/ads/config.ts` + `.env.example`.
+- Components: `AdUnit`, `ResponsiveAd`, `HeaderAd`, `HomepageAd`, `GamePageAd`, `SidebarAd`, `FooterAd`, `InContentAd`, list/category helpers.
+- Ads **do not load** until `VITE_ADSENSE_CLIENT` matches `ca-pub-…` and slot env vars are set.
+- Unconfigured mode: labeled empty reserved boxes (not fake creatives).
+- Consent banner + first-party cookie `playhub_ad_consent` for regions that likely need consent; AdSense script gated on consent ≠ declined.
+
+## 6. Ad placement map
+
+| Page | Placements |
+|------|------------|
+| Home | Below hero; between mid categories; bottom |
+| `/games` | Top; mid categories; bottom |
+| Category | Before grid; mid-grid |
+| Game | Above game; below game; desktop sidebar ≥1200px |
+| Global | Footer ad slot; consent banner when needed |
+
+## 7. Privacy and compliance checklist
+
+- [x] `/privacy-policy` — advertising cookies, Google ads, controls, contact
+- [x] `/terms-and-conditions`
+- [x] `/about`
+- [x] `/contact` (email via `VITE_CONTACT_EMAIL`)
+- [x] Footer links to legal pages
+- [x] `ads.txt` stub in `public/` + build emit (real `pub-` line when client configured)
+- [x] Ads labeled “Advertisement”; separated from controls
+- [x] No click encouragement / fake ads / forced redirects
+- [ ] Replace example contact email and SITE_URL before production
+- [ ] Submit real ads.txt publisher line after AdSense approval
+- [ ] Consider Google Funding Choices / certified CMP for regulated regions at monetization time
+
+## 8. Mobile responsiveness report
+
+- Hamburger menu + search shortcut ≤960px; drawer closes on navigate / Escape.
+- Grids: 2-column cards typical; 1-column ≤360px.
+- Compact hero; overflow-x clipped; touch targets ~44px for nav/toggle/back.
+- Existing game touch/swipe/DPad paths unchanged.
+- Viewports covered in CSS: 320–430 class widths via fluid layout + 600px / 360px rules.
+
+## 9. Tablet responsiveness report
+
+- 600–1024: 2–3 column cards; category tiles 2–3 columns; sticky filters retained.
+- Game shells use existing max-width tiers; SEO content readable beside play area flow.
+
+## 10. Desktop responsiveness report
+
+- Full topnav + All games; 3–5 column auto-fill grids; optional game sidebar ads ≥1200px.
+- Content max-width ~1240–1360px on large screens.
+
+## 11. Core Web Vitals assessment (engineering)
+
+- Games remain lazy-loaded per slug (homepage does not import engines).
+- Self-hosted variable fonts; stable ad min-heights to reduce CLS.
+- No new heavy dependencies.
+- **Live LCP/INP/CLS** must be measured on the deployed host with PageSpeed Insights / CrUX after `SITE_URL` is real.
+
+## 12. Accessibility report
+
+- Skip link; `:focus-visible`; hamburger `aria-expanded` / `aria-controls`.
+- Breadcrumbs as nav; FAQ `<details>`; ad regions `aria-label="Advertisement"`.
+- `prefers-reduced-motion` preserved.
+- Color system unchanged (existing contrast).
+
+## 13. Build and deployment status
+
+- Production build succeeds; 50 lazy game chunks retained.
+- Emitted: `sitemap.xml`, `robots.txt`, `ads.txt`, `og-default.svg`.
+- SPA hosting must fall back unknown paths to `index.html`.
+- Configure env from `.env.example` before go-live.
+
+## 14. Outstanding issues
+
+1. Set production `VITE_SITE_URL` / `SITE_URL` and contact email.
+2. Add real AdSense client + slot IDs when approved — ads stay inert until then.
+3. Physical device QA and PageSpeed field data not run in this pass (CSS/responsive + prior game automation baseline).
+4. SPA meta tags update after JS; for maximum crawl reliability consider prerender/SSR later (out of current static SPA scope).
+5. Typing-test and similar keyboard-first games still prefer a physical keyboard on phones (on-screen OS keyboard works where the game accepts text input).

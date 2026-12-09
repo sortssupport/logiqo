@@ -1,0 +1,11 @@
+.jig-pictures { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px; }
+.jig-thumb { background: var(--surface); border: 2px solid var(--border); border-radius: 10px; padding: 4px; cursor: pointer; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; flex-shrink: 0; font-size: 0.72rem; font-weight: 600; }
+.jig-thumb img { width: 96px; height: 64px; border-radius: 6px; display: block; }
+.jig-thumb.active { border-color: var(--accent); color: var(--text); }
+.jig-wrap { position: relative; width: 100%; background: repeating-linear-gradient(45deg, #161a30 0 14px, #1a1f38 14px 28px); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; touch-action: none; user-select: none; }
+.jig-frame { position: absolute; border: 2px dashed rgba(255, 255, 255, 0.35); background-size: 100% 100%; background-color: rgba(0, 0, 0, 0.25); }
+.jig-frame[style*='url'] { opacity: 1; }
+.jig-frame::after { content: ''; position: absolute; inset: 0; background: rgba(15, 18, 32, 0.72); }
+.jig-piece { position: absolute; cursor: grab; touch-action: none; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5)); transition: transform 0.15s; }
+.jig-piece:active { cursor: grabbing; }
+.jig-piece.locked { cursor: default; filter: none; pointer-events: none; }

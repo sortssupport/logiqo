@@ -1,0 +1,10 @@
+.ttt-status { text-align: center; font-weight: 800; font-size: 1.2rem; margin-bottom: 12px; color: var(--muted); }
+.ttt-status.over { color: var(--good); }
+.ttt-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 360px; margin: 0 auto; aspect-ratio: 1; }
+.ttt-cell { border: 0; border-radius: 16px; background: var(--surface2); font-size: clamp(2.5rem, 14vw, 4.5rem); font-weight: 900; cursor: pointer; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.25); color: var(--text); touch-action: manipulation; }
+.ttt-cell:disabled { cursor: default; }
+.ttt-cell:hover:not(:disabled) { background: var(--surface3); }
+.ttt-cell.X { color: #60a5fa; }
+.ttt-cell.O { color: #f472b6; }
+.ttt-cell.X, .ttt-cell.O { animation: popIn 0.15s; }
+.ttt-cell.win { background: #14532d; }

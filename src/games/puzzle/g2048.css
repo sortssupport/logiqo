@@ -1,0 +1,21 @@
+.g2048-board { position: relative; width: 100%; max-width: 460px; aspect-ratio: 1; margin: 0 auto; background: linear-gradient(160deg, #262b4d, #181b33); border: 1px solid var(--border-strong); border-radius: 22px; box-shadow: var(--shadow), inset 0 2px 12px rgba(0, 0, 0, 0.45); touch-action: none; user-select: none; }
+.g2048-cell, .g2048-tile { position: absolute; width: calc((100% - 50px) / 4); height: calc((100% - 50px) / 4); border-radius: 10px; }
+.g2048-cell { background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35); }
+.g2048-tile { display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 800; transition: left 0.11s ease-in-out, top 0.11s ease-in-out; z-index: 2; font-size: clamp(1.1rem, 6vw, 2.2rem); color: #1f1640; }
+.g2048-tile span { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; border-radius: 12px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.12), 0 8px 18px -8px rgba(0, 0, 0, 0.7); }
+.g2048-tile.dying { z-index: 1; }
+.g2048-tile.new span { animation: popIn 0.18s ease-out 0.08s both; }
+.g2048-tile.merged span { animation: tilePulse 0.2s ease-out 0.08s; }
+@keyframes tilePulse { 50% { transform: scale(1.14); } }
+.g2048-tile.v2 span { background: linear-gradient(135deg, #eef2ff, #dbe2ff); }
+.g2048-tile.v4 span { background: linear-gradient(135deg, #dbe1ff, #b9c5fd); }
+.g2048-tile.v8 span { background: linear-gradient(135deg, #b4c0ff, #93a0fb); }
+.g2048-tile.v16 span { background: linear-gradient(135deg, #949dfb, #6f78f2); color: #fff; }
+.g2048-tile.v32 span { background: linear-gradient(135deg, #7c6cf6, #5b4ee6); color: #fff; }
+.g2048-tile.v64 span { background: linear-gradient(135deg, #8b5cf6, #6d28d9); box-shadow: 0 0 18px -4px #8b5cf6; color: #fff; }
+.g2048-tile.v128 span { background: linear-gradient(135deg, #67e8f9, #22d3ee); box-shadow: 0 0 20px -4px #22d3ee; font-size: 0.85em; }
+.g2048-tile.v256 span { background: linear-gradient(135deg, #22d3ee, #0891b2); box-shadow: 0 0 22px -4px #06b6d4; color: #fff; font-size: 0.85em; }
+.g2048-tile.v512 span { background: linear-gradient(135deg, #2dd4bf, #0e7490); box-shadow: 0 0 24px -4px #14b8a6; color: #fff; font-size: 0.85em; }
+.g2048-tile.v1024 span { background: linear-gradient(135deg, #fcd34d, #f59e0b); box-shadow: 0 0 26px -4px #f59e0b; color: #fff; font-size: 0.7em; }
+.g2048-tile.v2048 span { background: linear-gradient(135deg, #fb923c, #ec4899); color: #fff; font-size: 0.7em; box-shadow: 0 0 30px #f97316; }
+.g2048-tile.v4096 span { background: linear-gradient(135deg, #f43f5e, #9f1239); box-shadow: 0 0 30px #e11d48; color: #fff; font-size: 0.7em; }

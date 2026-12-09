@@ -1,0 +1,11 @@
+.ck-board { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); aspect-ratio: 1; max-width: 520px; margin: 0 auto; border: 6px solid #5b3a1f; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); }
+.ck-sq { position: relative; border: 0; padding: 0; display: flex; align-items: center; justify-content: center; touch-action: manipulation; }
+.ck-sq.light { background: #f3dfb8; cursor: default; }
+.ck-sq.dark { background: #8b5a2b; cursor: pointer; }
+.ck-sq.last { background: #a7743f; }
+.ck-sq.sel { box-shadow: inset 0 0 0 4px #22d3ee; }
+.ck-sq.movable { box-shadow: inset 0 0 0 3px rgba(253, 224, 71, 0.7); }
+.ck-sq.target::after { content: ''; position: absolute; width: 30%; height: 30%; border-radius: 50%; background: rgba(34, 211, 238, 0.8); }
+.ck-pc { width: 78%; height: 78%; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: clamp(0.9rem, 4vw, 1.6rem); color: #fde047; }
+.ck-pc.r { background: radial-gradient(circle at 35% 30%, #fca5a5, #dc2626 55%, #991b1b); box-shadow: 0 3px 0 #7f1d1d, inset 0 0 0 4px rgba(0, 0, 0, 0.15); }
+.ck-pc.b { background: radial-gradient(circle at 35% 30%, #6b7280, #1f2937 55%, #030712); box-shadow: 0 3px 0 #000, inset 0 0 0 4px rgba(255, 255, 255, 0.08); }

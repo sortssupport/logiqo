@@ -1,0 +1,8 @@
+.mem-grid { display: grid; gap: 10px; margin: 0 auto; }
+.mem-card { aspect-ratio: 3 / 4; border: 0; padding: 0; background: transparent; perspective: 600px; cursor: pointer; touch-action: manipulation; }
+.mem-inner { position: relative; display: block; width: 100%; height: 100%; transition: transform 0.35s; transform-style: preserve-3d; }
+.mem-card.up .mem-inner { transform: rotateY(180deg); }
+.mem-back, .mem-front { position: absolute; inset: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.mem-back { background: repeating-linear-gradient(45deg, #5b46d6 0 10px, #6d58e8 10px 20px); color: rgba(255, 255, 255, 0.6); font-size: 1.8rem; font-weight: 900; border: 2px solid #8b7bff; }
+.mem-front { background: #f8fafc; transform: rotateY(180deg); font-size: clamp(1.6rem, 6vw, 2.6rem); border: 2px solid #cbd5e1; }
+.mem-card.matched .mem-front { background: #dcfce7; border-color: #22c55e; }

@@ -1,0 +1,13 @@
+.mc-card { max-width: 520px; margin: 0 auto; min-height: 320px; display: flex; flex-direction: column; justify-content: center; }
+.mc-timer { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+.mc-timer div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 1s linear; }
+.mc-question { font-size: clamp(2rem, 9vw, 3.2rem); font-weight: 900; font-variant-numeric: tabular-nums; margin: 10px 0; }
+.mc-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mc-options .btn { font-size: 1.4rem; padding: 16px; }
+.mc-input { width: 160px; font-size: 1.6rem; text-align: center; }
+.mc-fb { min-height: 24px; font-weight: 700; }
+.mc-fb.ok { color: var(--good); }
+.mc-fb.bad { color: var(--bad); }
+.mc-log { max-height: 220px; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; font-family: var(--mono); font-size: 0.85rem; }
+.mc-log .ok { color: var(--good); }
+.mc-log .bad { color: var(--bad); }
