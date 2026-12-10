@@ -46,10 +46,10 @@ export function AdUnit({
   const pushed = useRef(false);
   const slotId = getAdSlot(slot);
   const consent = typeof document !== 'undefined' ? getConsent() : 'unknown';
-  const canShow = ADS_ENABLED && Boolean(slotId) && consent !== 'declined';
+  const canShow = Boolean(slotId) && consent !== 'declined';
 
   useEffect(() => {
-    if (!canShow || !slotId || pushed.current) return;
+    if (!ADS_ENABLED || !canShow || !slotId || pushed.current) return;
     let cancelled = false;
     loadAdSenseScript()
       .then(() => {
@@ -69,6 +69,8 @@ export function AdUnit({
     };
   }, [canShow, slotId]);
 
+  if (!ADS_ENABLED || !slotId || consent === 'declined') return null;
+
   return (
     <aside
       className={`ad-unit ${className}`}
@@ -77,19 +79,15 @@ export function AdUnit({
       style={{ minHeight }}
     >
       <span className="ad-label">Advertisement</span>
-      {canShow && slotId ? (
-        <ins
-          ref={ref}
-          className="adsbygoogle"
-          style={{ display: 'block', minHeight }}
-          data-ad-client={ADSENSE_CLIENT}
-          data-ad-slot={slotId}
-          data-ad-format={format}
-          data-full-width-responsive="true"
-        />
-      ) : (
-        <div className="ad-placeholder" style={{ minHeight: minHeight - 22 }} aria-hidden />
-      )}
+      <ins
+        ref={ref}
+        className="adsbygoogle"
+        style={{ display: 'block', minHeight }}
+        data-ad-client={ADSENSE_CLIENT}
+        data-ad-slot={slotId}
+        data-ad-format={format}
+        data-full-width-responsive="true"
+      />
     </aside>
   );
 }

@@ -129,7 +129,7 @@ export function videoGameJsonLd(opts: {
 }) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'VideoGame',
+    '@type': ['VideoGame', 'WebApplication'],
     name: opts.name,
     description: opts.description,
     url: absoluteUrl(opts.path),

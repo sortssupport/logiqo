@@ -1,6 +1,9 @@
 /** Central AdSense configuration. Ads stay inactive until a real client ID is supplied. */
 
-const client = (import.meta.env.VITE_ADSENSE_CLIENT as string | undefined)?.trim() || '';
+const client =
+  (import.meta.env.VITE_ADSENSE_CLIENT_ID as string | undefined)?.trim() ||
+  (import.meta.env.VITE_ADSENSE_CLIENT as string | undefined)?.trim() ||
+  '';
 
 export const ADS_ENABLED = Boolean(client && /^ca-pub-\d+$/.test(client));
 

@@ -1,4 +1,4 @@
-import { GAMES, type GameMeta } from '../games/meta';
+import { GAMES, type GameMeta } from '../games/meta.js';
 
 export interface GameFaq {
   q: string;
@@ -1229,10 +1229,74 @@ function fallbackFromMeta(g: GameMeta): GameSeoContent {
   };
 }
 
+function fitTitle(title: string): string {
+  if (title.length > 60) {
+    return title.slice(0, 60).replace(/\s+\S*$/, '').replace(/\s*[|—-]\s*$/, '');
+  }
+  if (title.length >= 50) return title;
+  const suffixes = [' | Play Free Online', ' — Play Free', ' Online', ' — Free'];
+  return title + (suffixes.find((suffix) => title.length + suffix.length >= 50 && title.length + suffix.length <= 60) ?? ' Online');
+}
+
+function fitDescription(description: string, game: GameMeta): string {
+  let result = description;
+  const additions = [
+    ` Play ${game.title} free in your browser on desktop, tablet, or mobile.`,
+    ' No download or account is required to start playing.',
+    ' Read the rules and start a fresh round whenever you like.',
+  ];
+  for (const addition of additions) {
+    if (result.length >= 140) break;
+    result += addition;
+  }
+  if (result.length > 160) {
+    result = result.slice(0, 160).replace(/\s+\S*$/, '');
+  }
+  return result;
+}
+
+function addHelpfulFaqs(faqs: GameFaq[], game: GameMeta): GameFaq[] {
+  const result = [...faqs];
+  const existingQuestions = result.map((faq) => faq.q.toLowerCase()).join(' ');
+  const additions: GameFaq[] = [
+    {
+      q: `What is the goal of ${game.title}?`,
+      a: `${game.description} Follow the on-screen objective and use the restart control to begin a new round.`,
+    },
+    {
+      q: `Which controls does ${game.title} use?`,
+      a: `${game.controls}. The How to play panel also explains the controls before you start.`,
+    },
+    {
+      q: `Can I play ${game.title} on a phone or tablet?`,
+      a: 'Yes. Logiqo games run in a mobile browser and provide touch controls where the game uses them.',
+    },
+    {
+      q: `Are my ${game.title} scores saved?`,
+      a: 'Scores stay in memory for the current browser tab. They are not written to local storage or a server, and reset when you close the tab.',
+    },
+  ];
+  for (const faq of additions) {
+    if (result.length >= 6) break;
+    if (faq.q.includes('phone or tablet') && /mobile|phone|tablet/.test(existingQuestions)) continue;
+    if (faq.q.includes('scores saved') && /score|save|progress/.test(existingQuestions)) continue;
+    if (!result.some((existing) => existing.q.toLowerCase() === faq.q.toLowerCase())) result.push(faq);
+  }
+  return result;
+}
+
 export function getGameSeo(slug: string): GameSeoContent {
   const g = GAMES.find((x) => x.slug === slug);
+  if (g) {
+    const content = bySlug[slug] ?? fallbackFromMeta(g);
+    return {
+      ...content,
+      seoTitle: fitTitle(content.seoTitle),
+      seoDescription: fitDescription(content.seoDescription, g),
+      faqs: addHelpfulFaqs(content.faqs, g),
+    };
+  }
   if (bySlug[slug]) return bySlug[slug];
-  if (g) return fallbackFromMeta(g);
   return {
     seoTitle: 'Play Free Online Games | Logiqo',
     seoDescription: 'Play free browser games on Logiqo.',

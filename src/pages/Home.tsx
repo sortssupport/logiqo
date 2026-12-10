@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { HomepageAd } from '../ads/AdUnit';
 import { Button } from '../components/ui';
 import { GameCard, CAT_ICON } from '../components/GameCard';
+import { EcosystemLinks } from '../components/EcosystemLinks';
 import { CATEGORIES, GAMES, categoryPath } from '../games/meta';
 import { breadcrumbJsonLd, orgJsonLd, useSeo, websiteJsonLd } from '../lib/seo';
 
@@ -155,6 +156,7 @@ export default function Home() {
       })}
 
       <HomepageAd position="bottom" />
+      <EcosystemLinks />
     </div>
   );
 }

@@ -2,10 +2,12 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useSearchParams } from 'react-router-dom';
 import { FooterAd } from './ads/AdUnit';
 import { ConsentBanner } from './components/ConsentBanner';
+import { EcosystemLinks } from './components/EcosystemLinks';
 import { CATEGORIES, categoryPath, slugToCategory } from './games/meta';
 import About from './pages/About';
 import CategoryPage from './pages/CategoryPage';
 import Contact from './pages/Contact';
+import Disclaimer from './pages/Disclaimer';
 import GamePage from './pages/GamePage';
 import GamesIndex from './pages/GamesIndex';
 import Home from './pages/Home';
@@ -150,6 +152,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-and-conditions" element={<Terms />} />
+          <Route path="/disclaimer" element={<Disclaimer />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
@@ -164,8 +167,10 @@ export default function App() {
             <Link to="/about">About</Link>
             <Link to="/privacy-policy">Privacy</Link>
             <Link to="/terms-and-conditions">Terms</Link>
+            <Link to="/disclaimer">Disclaimer</Link>
             <Link to="/contact">Contact</Link>
           </nav>
+          <EcosystemLinks />
           <p className="footer-note">
             Every game runs locally in your browser. Scores live only in memory and reset when you close the tab. Advertising may use
             cookies when AdSense is configured — see Privacy.
