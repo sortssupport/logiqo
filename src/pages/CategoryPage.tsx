@@ -48,7 +48,7 @@ export default function CategoryPage() {
   const { slug = '' } = useParams();
   const category = slugToCategory(slug);
   if (!category) {
-    if (slug && slugToCategory(slug.toLowerCase())) return <Navigate to={`/category/${slug.toLowerCase()}`} replace />;
+    if (slug && slugToCategory(slug.toLowerCase())) return <Navigate to={`/category/${slug.toLowerCase()}/`} replace />;
     return <NotFound />;
   }
   const meta = CATEGORIES.find((c) => c.id === category)!;
@@ -62,7 +62,7 @@ export default function CategoryPage() {
     path,
     jsonLd: breadcrumbJsonLd([
       { name: 'Home', path: '/' },
-      { name: 'Games', path: '/games' },
+      { name: 'Games', path: '/games/' },
       { name: meta.label, path },
     ]),
   });
@@ -74,7 +74,7 @@ export default function CategoryPage() {
       <nav className="page-crumbs" aria-label="Breadcrumb">
         <Link to="/">Home</Link>
         <span>/</span>
-        <Link to="/games">Games</Link>
+        <Link to="/games/">Games</Link>
         <span>/</span>
         <span>{meta.label}</span>
       </nav>

@@ -34,7 +34,7 @@ export function GameShell({
   return (
     <div className={`game-shell game-shell-${width}`} data-cat={meta?.category}>
       <header className="game-head">
-        <Link to="/games" className="back-link" aria-label="All games" title="All games">
+        <Link to="/games/" className="back-link" aria-label="All games" title="All games">
           ←
         </Link>
         {meta && (
@@ -47,7 +47,7 @@ export function GameShell({
             <nav className="gh-crumbs" aria-label="Breadcrumb">
               <Link to="/">Home</Link>
               <span>/</span>
-              <Link to="/games">Games</Link>
+              <Link to="/games/">Games</Link>
               <span>/</span>
               <Link to={categoryPath(meta.category)} className="gh-cat">
                 {catLabel}

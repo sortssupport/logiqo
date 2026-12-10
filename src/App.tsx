@@ -26,7 +26,7 @@ function Brand({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-/** Legacy `/?cat=Arcade` → `/category/arcade` */
+/** Legacy `/?cat=Arcade` → `/category/arcade/` */
 function HomeOrRedirect() {
   const [params] = useSearchParams();
   const cat = params.get('cat');
@@ -78,7 +78,7 @@ export default function App() {
       <header className="topbar">
         <Brand />
         <nav className="topnav" aria-label="Primary">
-          <Link to="/games">All games</Link>
+          <Link to="/games/">All games</Link>
           {CATEGORIES.map((c) => (
             <Link key={c.id} to={categoryPath(c.id)} className={activeCat === c.slug ? 'active' : ''}>
               {c.label}
@@ -86,7 +86,7 @@ export default function App() {
           ))}
         </nav>
         <div className="spacer" />
-        <Link to="/games" className="top-search" aria-label="Search games">
+        <Link to="/games/" className="top-search" aria-label="Search games">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
@@ -123,7 +123,7 @@ export default function App() {
         <Link to="/" onClick={closeMenu}>
           Home
         </Link>
-        <Link to="/games" onClick={closeMenu}>
+        <Link to="/games/" onClick={closeMenu}>
           All games
         </Link>
         {CATEGORIES.map((c) => (
@@ -132,13 +132,13 @@ export default function App() {
           </Link>
         ))}
         <hr />
-        <Link to="/about" onClick={closeMenu}>
+        <Link to="/about/" onClick={closeMenu}>
           About
         </Link>
-        <Link to="/contact" onClick={closeMenu}>
+        <Link to="/contact/" onClick={closeMenu}>
           Contact
         </Link>
-        <Link to="/privacy-policy" onClick={closeMenu}>
+        <Link to="/privacy-policy/" onClick={closeMenu}>
           Privacy
         </Link>
       </nav>
@@ -163,12 +163,12 @@ export default function App() {
         <div className="footer-inner">
           <Brand />
           <nav className="footer-nav" aria-label="Footer">
-            <Link to="/games">All games</Link>
-            <Link to="/about">About</Link>
-            <Link to="/privacy-policy">Privacy</Link>
-            <Link to="/terms-and-conditions">Terms</Link>
-            <Link to="/disclaimer">Disclaimer</Link>
-            <Link to="/contact">Contact</Link>
+            <Link to="/games/">All games</Link>
+            <Link to="/about/">About</Link>
+            <Link to="/privacy-policy/">Privacy</Link>
+            <Link to="/terms-and-conditions/">Terms</Link>
+            <Link to="/disclaimer/">Disclaimer</Link>
+            <Link to="/contact/">Contact</Link>
           </nav>
           <EcosystemLinks />
           <p className="footer-note">

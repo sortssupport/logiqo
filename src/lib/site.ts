@@ -3,9 +3,14 @@ export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://logiqo.sortst
 
 export const SITE_NAME = 'Logiqo';
 
-export const CONTACT_EMAIL = (import.meta.env.VITE_CONTACT_EMAIL as string | undefined) || 'support@sortstoolstack.in';
+export const CONTACT_EMAIL = 'sortssupport@gmail.com';
 
 export const absoluteUrl = (path: string) => {
   const p = path.startsWith('/') ? path : `/${path}`;
   return `${SITE_URL}${p}`;
+};
+
+export const routeUrl = (path: string) => {
+  const p = path.startsWith('/') ? path : `/${path}`;
+  return absoluteUrl(p === '/' ? '/' : `${p.replace(/\/+$/, '')}/`);
 };

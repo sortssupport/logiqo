@@ -3,9 +3,11 @@ import { CONTACT_EMAIL } from '../lib/site';
 import { breadcrumbJsonLd, useSeo } from '../lib/seo';
 
 export default function Terms() {
+  const description =
+    'Review the terms for using Logiqo games by SORTS ToolStack, including acceptable use, intellectual property, advertising, availability, and support contacts.';
   useSeo({
-    title: 'Terms and Conditions | Logiqo',
-    description: 'Terms and conditions for using Logiqo free browser games.',
+    title: 'Terms and Conditions for Logiqo | SORTS ToolStack Games',
+    description,
     path: '/terms-and-conditions',
     jsonLd: breadcrumbJsonLd([
       { name: 'Home', path: '/' },
@@ -22,6 +24,10 @@ export default function Terms() {
       </nav>
       <h1>Terms and Conditions</h1>
       <p className="muted">Last updated: 10 December 2026</p>
+      <p>
+        These terms govern access to Logiqo, a free browser-games service from SORTS ToolStack. Please read them before using the
+        games. The Privacy Policy explains data and advertising practices separately.
+      </p>
 
       <h2>Acceptance</h2>
       <p>By accessing Logiqo you agree to these terms. If you do not agree, please do not use the site.</p>
@@ -66,7 +72,7 @@ export default function Terms() {
 
       <h2>Contact</h2>
       <p>
-        Questions about these terms: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> · <Link to="/contact">Contact page</Link>
+        Questions about these terms: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> · <Link to="/contact/">Contact page</Link>
       </p>
     </article>
   );

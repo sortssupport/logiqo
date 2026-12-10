@@ -5,7 +5,7 @@ import { Button } from '../components/ui';
 import { GameCard, CAT_ICON } from '../components/GameCard';
 import { EcosystemLinks } from '../components/EcosystemLinks';
 import { CATEGORIES, GAMES, categoryPath } from '../games/meta';
-import { breadcrumbJsonLd, orgJsonLd, useSeo, websiteJsonLd } from '../lib/seo';
+import { breadcrumbJsonLd, useSeo, websiteJsonLd } from '../lib/seo';
 
 function SearchIcon() {
   return (
@@ -29,7 +29,7 @@ export default function Home() {
     description:
       'Play 50 free online games in your browser: arcade, puzzle, brain, word and quiz. Free HTML5 games for mobile and desktop — no sign-up, no downloads.',
     path: '/',
-    jsonLd: [orgJsonLd(), websiteJsonLd(), breadcrumbJsonLd([{ name: 'Home', path: '/' }])],
+    jsonLd: [websiteJsonLd(), breadcrumbJsonLd([{ name: 'Home', path: '/' }])],
   });
   const navigate = useNavigate();
   const [q, setQ] = useState('');
@@ -42,7 +42,7 @@ export default function Home() {
 
   const playRandom = () => {
     const g = GAMES[Math.floor(Math.random() * GAMES.length)];
-    navigate(`/games/${g.slug}`);
+    navigate(`/games/${g.slug}/`);
   };
 
   const midCat = Math.floor(CATEGORIES.length / 2);
@@ -69,13 +69,13 @@ export default function Home() {
             <Button variant="primary" size="lg" onClick={playRandom}>
               Surprise me
             </Button>
-            <Link to="/games" className="text-link">
+            <Link to="/games/" className="text-link">
               See all 50 games
             </Link>
           </div>
         </div>
 
-        <Link to={`/games/${pick.slug}`} className="pick" data-cat={pick.category} aria-label={`Today's pick: ${pick.title}`}>
+        <Link to={`/games/${pick.slug}/`} className="pick" data-cat={pick.category} aria-label={`Today's pick: ${pick.title}`}>
           <span className="pick-label">Today’s pick</span>
           <div className="pick-card">
             <div className="pick-art" aria-hidden>

@@ -20,7 +20,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
         <div className="loading">
           <span style={{ fontSize: '3rem' }}>⚠️</span>
           <p>Something went wrong loading this game.</p>
-          <Link to="/games" className="btn btn-primary btn-md">
+          <Link to="/games/" className="btn btn-primary btn-md">
             Back to all games
           </Link>
         </div>
@@ -37,7 +37,7 @@ function Seo({ slug }: { slug: string }) {
   const jsonLd = [
     breadcrumbJsonLd([
       { name: 'Home', path: '/' },
-      { name: 'Games', path: '/games' },
+      { name: 'Games', path: '/games/' },
       { name: g.category, path: categoryPath(g.category) },
       { name: g.title, path },
     ]),

@@ -23,7 +23,7 @@ export const categoryToSlug = (id: Category) => CATEGORIES.find((c) => c.id === 
 export const slugToCategory = (slug: string): Category | undefined =>
   CATEGORIES.find((c) => c.slug === slug.toLowerCase())?.id;
 
-export const categoryPath = (id: Category) => `/category/${categoryToSlug(id)}`;
+export const categoryPath = (id: Category) => `/category/${categoryToSlug(id)}/`;
 
 export const GAMES: GameMeta[] = [
   // Arcade

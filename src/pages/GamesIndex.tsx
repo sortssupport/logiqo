@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { GamesListAd } from '../ads/AdUnit';
 import { GameCard } from '../components/GameCard';
 import { CATEGORIES, GAMES, categoryPath, type Category } from '../games/meta';
-import { breadcrumbJsonLd, orgJsonLd, useSeo, websiteJsonLd } from '../lib/seo';
+import { breadcrumbJsonLd, useSeo, websiteJsonLd } from '../lib/seo';
 
 export default function GamesIndex() {
   const [params] = useSearchParams();
@@ -21,11 +21,10 @@ export default function GamesIndex() {
       'Browse 50 free HTML5 games: arcade, puzzle, brain, word and quiz. Play free online games without download on mobile, tablet or desktop.',
     path: '/games',
     jsonLd: [
-      orgJsonLd(),
       websiteJsonLd(),
       breadcrumbJsonLd([
         { name: 'Home', path: '/' },
-        { name: 'All games', path: '/games' },
+        { name: 'All games', path: '/games/' },
       ]),
     ],
   });

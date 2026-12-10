@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { absoluteUrl, SITE_NAME, SITE_URL } from './site';
+import { absoluteUrl, routeUrl, SITE_NAME, SITE_URL } from './site';
 
 export interface SeoOptions {
   title: string;
@@ -55,7 +55,7 @@ function setJsonLd(data: Record<string, unknown> | Record<string, unknown>[] | u
 /** Runtime document head updates for SPA routes. */
 export function useSeo({ title, description, path, type = 'website', image, noindex, jsonLd }: SeoOptions) {
   useEffect(() => {
-    const url = absoluteUrl(path);
+    const url = routeUrl(path);
     const img = absoluteUrl(image || '/og-default.svg');
     document.title = title;
     setMeta('name', 'description', description);
@@ -83,10 +83,17 @@ export function orgJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: SITE_NAME,
-    url: SITE_URL,
+    name: 'SortsToolStack',
+    url: 'https://sortstoolstack.in/',
+    email: 'sortssupport@gmail.com',
     logo: absoluteUrl('/favicon.svg'),
-    description: 'Free HTML5 browser games — arcade, puzzle, brain, word and quiz. No download, no sign-up.',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: 'sortssupport@gmail.com',
+      url: routeUrl('/contact'),
+    },
+    sameAs: ['https://www.instagram.com/sortstoolstack.in/'],
   };
 }
 
@@ -95,13 +102,10 @@ export function websiteJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: SITE_NAME,
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     potentialAction: {
       '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${SITE_URL}/games?q={search_term_string}`,
-      },
+      target: `${SITE_URL}/games/?q={search_term_string}`,
       'query-input': 'required name=search_term_string',
     },
   };
@@ -115,7 +119,7 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
       '@type': 'ListItem',
       position: i + 1,
       name: it.name,
-      item: absoluteUrl(it.path),
+      item: routeUrl(it.path),
     })),
   };
 }
@@ -132,7 +136,7 @@ export function videoGameJsonLd(opts: {
     '@type': ['VideoGame', 'WebApplication'],
     name: opts.name,
     description: opts.description,
-    url: absoluteUrl(opts.path),
+    url: routeUrl(opts.path),
     image: absoluteUrl(opts.image || '/og-default.svg'),
     genre: opts.genre,
     playMode: 'SinglePlayer',

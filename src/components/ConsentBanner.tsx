@@ -33,7 +33,7 @@ export function ConsentBanner() {
     <div className="consent-banner" role="dialog" aria-label="Cookie and advertising consent">
       <p>
         Logiqo can show Google ads when advertising is configured. Ads may use cookies and similar technologies. Read our{' '}
-        <Link to="/privacy-policy">Privacy Policy</Link>. You can accept advertising cookies or continue without personalized ads.
+        <Link to="/privacy-policy/">Privacy Policy</Link>. You can accept advertising cookies or continue without personalized ads.
       </p>
       <div className="consent-actions">
         <Button variant="secondary" size="sm" onClick={decline}>

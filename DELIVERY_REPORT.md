@@ -60,7 +60,7 @@ Build: `npm run typecheck` · `npm test` (88 passed) · `npm run build` — succ
 - [x] `/privacy-policy` — advertising cookies, Google ads, controls, contact
 - [x] `/terms-and-conditions`
 - [x] `/about`
-- [x] `/contact` (email via `VITE_CONTACT_EMAIL`)
+- [x] `/contact/` (sortssupport@gmail.com)
 - [x] `/disclaimer`
 - [x] Footer links to legal pages
 - [x] `ads.txt` stub in `public/` + build emit (real `pub-` line when client configured)

@@ -3,10 +3,11 @@ import { CONTACT_EMAIL } from '../lib/site';
 import { breadcrumbJsonLd, useSeo } from '../lib/seo';
 
 export default function PrivacyPolicy() {
+  const description =
+    'Read the Logiqo privacy policy from SORTS ToolStack, including browser gameplay, data handling, advertising cookies, consent choices, and contact details.';
   useSeo({
-    title: 'Privacy Policy | Logiqo',
-    description:
-      'Logiqo privacy policy: how browser games work, advertising cookies, Google advertising services, and your controls.',
+    title: 'Privacy Policy | Logiqo Games by SORTS ToolStack Online',
+    description,
     path: '/privacy-policy',
     jsonLd: breadcrumbJsonLd([
       { name: 'Home', path: '/' },
@@ -26,8 +27,8 @@ export default function PrivacyPolicy() {
 
       <h2>Overview</h2>
       <p>
-        Logiqo (“we”, “us”) provides free browser games from a static website. This policy explains what information may be processed
-        when you visit Logiqo, including when advertising is enabled.
+        Logiqo is a browser-games service from SORTS ToolStack. This policy explains how the site and its games work, what information
+        may be processed when you visit, and how third-party advertising behaves when enabled.
       </p>
 
       <h2>Gameplay data</h2>
@@ -78,11 +79,15 @@ export default function PrivacyPolicy() {
       <h2>Contact information</h2>
       <p>
         For privacy questions, contact us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or via the{' '}
-        <Link to="/contact">Contact</Link> page.
+        <Link to="/contact/">Contact</Link> page.
       </p>
 
       <h2>Changes</h2>
-      <p>We may update this policy as the site or advertising setup changes. The “Last updated” date above reflects the latest revision.</p>
+      <p>
+        We may update this policy as Logiqo or SORTS ToolStack services and advertising arrangements change. The “Last updated” date
+        above reflects the latest revision. For questions or privacy requests, write to {CONTACT_EMAIL}; please do not include
+        passwords, private keys, or identity documents in email.
+      </p>
     </article>
   );
 }
