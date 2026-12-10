@@ -356,11 +356,11 @@ function seoFiles(): Plugin {
           )
           .join('\n') +
         '\n</urlset>\n';
-      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: xml });
+      this.emitFile({ type: 'asset', fileName: 'sitemap-index.xml', source: xml });
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
-        source: `User-agent: *\nAllow: /\nDisallow: /404\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+        source: `User-agent: *\nAllow: /\nDisallow: /404\nSitemap: ${SITE_URL}/sitemap-index.xml\n`,
       });
       const adsTxt = ADSENSE_CLIENT
         ? `google.com, ${ADSENSE_CLIENT.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`

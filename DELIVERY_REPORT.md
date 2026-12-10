@@ -15,7 +15,7 @@ Build: `npm run typecheck` · `npm test` (88 passed) · `npm run build` — succ
 
 ## 2. Sitemap and robots.txt status
 
-- Build emits `dist/sitemap.xml` with home, `/games`, 5 categories, 50 games, about, privacy, terms, disclaimer, and contact (**62 URLs**).
+- Build emits only `dist/sitemap-index.xml`, a valid sitemap `<urlset>` containing home, `/games`, 5 categories, 50 games, about, privacy, terms, disclaimer, and contact (**62 URLs**).
 - `dist/robots.txt`: `Allow: /`, `Disallow: /404`, Sitemap absolute URL from `SITE_URL` / `VITE_SITE_URL`.
 - Default origin: `https://logiqo.sortstoolstack.in`; override through `SITE_URL` / `VITE_SITE_URL` when needed.
 - Build pre-renders route-specific metadata and JSON-LD to homepage, game, category, legal, and `404.html` outputs.
@@ -103,7 +103,7 @@ Build: `npm run typecheck` · `npm test` (88 passed) · `npm run build` — succ
 
 ## 13. Build and deployment status
 
-- Static build emits route-specific HTML, `sitemap.xml`, `robots.txt`, `ads.txt`, `_headers`, `_redirects`, and `404.html`.
+- Static build emits route-specific HTML, `sitemap-index.xml`, `robots.txt`, `ads.txt`, `_headers`, `_redirects`, and `404.html`.
 - Cloudflare Pages serves generated route files directly and uses the SPA fallback for unknown routes.
 - Production build uses the configured Logiqo origin by default; deployment can override it with environment variables.
 
