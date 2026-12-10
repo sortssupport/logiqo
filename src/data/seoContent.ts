@@ -18,7 +18,7 @@ export interface GameSeoContent {
 
 const bySlug: Record<string, GameSeoContent> = {
   snake: {
-    seoTitle: 'Snake Game Online — Play Free in Your Browser | PlayHub',
+    seoTitle: 'Snake Game Online — Play Free in Your Browser | Logiqo',
     seoDescription:
       'Play the classic snake game online free. Guide the snake, eat food, and grow without hitting walls. No download — works on mobile and desktop.',
     intro:
@@ -41,13 +41,13 @@ const bySlug: Record<string, GameSeoContent> = {
       'Use the edges carefully — they are both safety and danger.',
     ],
     faqs: [
-      { q: 'Is this snake game free to play online?', a: 'Yes. PlayHub’s Snake runs free in the browser with no download or account.' },
+      { q: 'Is this snake game free to play online?', a: 'Yes. Logiqo’s Snake runs free in the browser with no download or account.' },
       { q: 'Can I play Snake on mobile?', a: 'Yes. Swipe to change direction on phones and tablets.' },
       { q: 'Does Snake save my high score?', a: 'Scores stay in memory for your current tab only and reset when you close it.' },
     ],
   },
   'flap-glider': {
-    seoTitle: 'Flappy Bird Style Game Online — Flap Glider Free | PlayHub',
+    seoTitle: 'Flappy Bird Style Game Online — Flap Glider Free | Logiqo',
     seoDescription:
       'Play Flap Glider, a free flappy bird style game online. Tap to flap through crystal pillars. No download required on phone or desktop.',
     intro:
@@ -67,12 +67,12 @@ const bySlug: Record<string, GameSeoContent> = {
       'Watch the next pillar early so you can adjust height.',
     ],
     faqs: [
-      { q: 'Is Flap Glider like Flappy Bird?', a: 'It uses the same tap-to-flap idea with original PlayHub visuals and physics.' },
+      { q: 'Is Flap Glider like Flappy Bird?', a: 'It uses the same tap-to-flap idea with original Logiqo visuals and physics.' },
       { q: 'Does it work without installing an app?', a: 'Yes. It is a free HTML5 browser game.' },
     ],
   },
   'dino-runner': {
-    seoTitle: 'Dino Runner Game Online — Free Endless Runner | PlayHub',
+    seoTitle: 'Dino Runner Game Online — Free Endless Runner | Logiqo',
     seoDescription:
       'Play dino runner online free. Jump cacti, duck flying obstacles, and race through the desert. No download — mobile friendly.',
     intro:
@@ -97,7 +97,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'brick-breaker': {
-    seoTitle: 'Brick Breaker Game Online Free — Play in Browser | PlayHub',
+    seoTitle: 'Brick Breaker Game Online Free — Play in Browser | Logiqo',
     seoDescription:
       'Smash bricks with a paddle and ball across multiple levels. Free brick breaker online with mouse, keyboard, and touch controls.',
     intro:
@@ -122,7 +122,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'space-shooter': {
-    seoTitle: 'Free Space Shooter Game Online | PlayHub',
+    seoTitle: 'Free Space Shooter Game Online | Logiqo',
     seoDescription:
       'Blast enemy waves and bosses in a free space shooter online. Play the HTML5 arcade shooter on desktop or mobile.',
     intro:
@@ -147,7 +147,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   pong: {
-    seoTitle: 'Pong Game Online Free — Classic Paddle Tennis | PlayHub',
+    seoTitle: 'Pong Game Online Free — Classic Paddle Tennis | Logiqo',
     seoDescription:
       'Play classic Pong online free versus the computer or a friend. Browser paddle tennis with keyboard and touch controls.',
     intro:
@@ -172,7 +172,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'whack-a-mole': {
-    seoTitle: 'Whack-a-Mole Game Online Free | PlayHub',
+    seoTitle: 'Whack-a-Mole Game Online Free | Logiqo',
     seoDescription:
       'Play whack-a-mole online free. Tap moles as they pop up and chase a high score. Fast reflex fun for mobile and desktop.',
     intro:
@@ -197,7 +197,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   helicopter: {
-    seoTitle: 'Helicopter Game Online Free — Cave Flyer | PlayHub',
+    seoTitle: 'Helicopter Game Online Free — Cave Flyer | Logiqo',
     seoDescription:
       'Hold to climb and release to fall in this free helicopter cave flyer. Play online on mobile or desktop without installing.',
     intro:
@@ -222,7 +222,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'endless-runner': {
-    seoTitle: 'Endless Runner Game Online Free | PlayHub',
+    seoTitle: 'Endless Runner Game Online Free | Logiqo',
     seoDescription:
       'Jump, slide, and collect coins in a free endless runner online. Browser gameplay with swipe controls for mobile.',
     intro:
@@ -247,7 +247,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'fruit-slicer': {
-    seoTitle: 'Fruit Slicer Game Online Free — Swipe to Slice | PlayHub',
+    seoTitle: 'Fruit Slicer Game Online Free — Swipe to Slice | Logiqo',
     seoDescription:
       'Swipe to slice flying fruit and dodge bombs in this free fruit slicer game online. Touch-friendly browser play.',
     intro:
@@ -272,7 +272,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   '2048': {
-    seoTitle: 'Play 2048 Online Free — Merge Puzzle | PlayHub',
+    seoTitle: 'Play 2048 Online Free — Merge Puzzle | Logiqo',
     seoDescription:
       'Play 2048 online free in your browser. Slide and merge tiles to reach 2048. Mobile swipe support, no download.',
     intro:
@@ -293,15 +293,15 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
     faqs: [
       { q: 'Can I play 2048 on mobile?', a: 'Yes. Swipe in any direction to move tiles.' },
-      { q: 'Is 2048 free without download?', a: 'Yes. It runs as a free HTML5 game on PlayHub.' },
+      { q: 'Is 2048 free without download?', a: 'Yes. It runs as a free HTML5 game on Logiqo.' },
     ],
   },
   sudoku: {
-    seoTitle: 'Free Sudoku Game Online — Play in Browser | PlayHub',
+    seoTitle: 'Free Sudoku Game Online — Play in Browser | Logiqo',
     seoDescription:
       'Play free Sudoku online. Fill the 9×9 grid so every row, column, and box contains 1–9. Touch-friendly number pad included.',
     intro:
-      'Sudoku is the classic logic grid: place digits 1–9 so each row, column, and 3×3 box contains every digit once. PlayHub’s board includes an on-screen pad for phones and tablets.',
+      'Sudoku is the classic logic grid: place digits 1–9 so each row, column, and 3×3 box contains every digit once. Logiqo’s board includes an on-screen pad for phones and tablets.',
     howToPlay: [
       'Select an empty cell.',
       'Enter a digit with the keyboard or on-screen pad.',
@@ -322,7 +322,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   minesweeper: {
-    seoTitle: 'Online Minesweeper — Free Browser Game | PlayHub',
+    seoTitle: 'Online Minesweeper — Free Browser Game | Logiqo',
     seoDescription:
       'Play Minesweeper online free. Reveal safe cells, flag mines, and clear the board. Works on desktop and mobile.',
     intro:
@@ -347,7 +347,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   jigsaw: {
-    seoTitle: 'Jigsaw Puzzle Online Free | PlayHub',
+    seoTitle: 'Jigsaw Puzzle Online Free | Logiqo',
     seoDescription:
       'Play a free jigsaw puzzle online. Drag pieces into place and rotate as needed. Browser-friendly on desktop and tablet.',
     intro:
@@ -372,7 +372,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'block-puzzle': {
-    seoTitle: 'Block Puzzle Game Online Free | PlayHub',
+    seoTitle: 'Block Puzzle Game Online Free | Logiqo',
     seoDescription:
       'Place blocks to clear rows and columns in this free block puzzle online. Drag-and-drop gameplay for mobile and desktop.',
     intro:
@@ -397,7 +397,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'sliding-puzzle': {
-    seoTitle: 'Sliding Puzzle Online Free — Number Tile Game | PlayHub',
+    seoTitle: 'Sliding Puzzle Online Free — Number Tile Game | Logiqo',
     seoDescription:
       'Slide numbered tiles back into order in this free sliding puzzle online. Keyboard and tap controls included.',
     intro:
@@ -422,7 +422,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'word-search': {
-    seoTitle: 'Word Search Game Online Free | PlayHub',
+    seoTitle: 'Word Search Game Online Free | Logiqo',
     seoDescription:
       'Find hidden words in every direction in this free word search game online. Drag across letters on desktop or mobile.',
     intro:
@@ -447,7 +447,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'mahjong-solitaire': {
-    seoTitle: 'Mahjong Solitaire Online Free | PlayHub',
+    seoTitle: 'Mahjong Solitaire Online Free | Logiqo',
     seoDescription:
       'Match free tile pairs and clear the layout in free Mahjong Solitaire online. Click or tap to play in your browser.',
     intro:
@@ -472,7 +472,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   nonogram: {
-    seoTitle: 'Nonogram Puzzle Online Free — Picross Style | PlayHub',
+    seoTitle: 'Nonogram Puzzle Online Free — Picross Style | Logiqo',
     seoDescription:
       'Solve free nonogram (picross) puzzles online. Use number clues to paint the hidden picture on desktop or mobile.',
     intro:
@@ -497,7 +497,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'match-3': {
-    seoTitle: 'Match 3 Gem Game Online Free | PlayHub',
+    seoTitle: 'Match 3 Gem Game Online Free | Logiqo',
     seoDescription:
       'Swap gems to make matches of three or more in this free match-3 game online. Play in your browser on any device.',
     intro:
@@ -522,7 +522,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'memory-match': {
-    seoTitle: 'Memory Matching Game Online Free | PlayHub',
+    seoTitle: 'Memory Matching Game Online Free | Logiqo',
     seoDescription:
       'Play a free memory matching game online. Flip cards and find pairs. Brain training for desktop, tablet, and phone.',
     intro:
@@ -547,11 +547,11 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   chess: {
-    seoTitle: 'Free Chess Game Online — Play in Browser | PlayHub',
+    seoTitle: 'Free Chess Game Online — Play in Browser | Logiqo',
     seoDescription:
       'Play free chess online versus the computer or a friend. Full rules in your browser — no download required.',
     intro:
-      'Chess on PlayHub supports full rules for local play against a friend or the computer. Practice openings, tactics, and endgames without installing software.',
+      'Chess on Logiqo supports full rules for local play against a friend or the computer. Practice openings, tactics, and endgames without installing software.',
     howToPlay: [
       'Select a piece, then a legal destination square.',
       'Alternate turns until checkmate, stalemate, or draw.',
@@ -572,7 +572,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   checkers: {
-    seoTitle: 'Checkers Game Online Free | PlayHub',
+    seoTitle: 'Checkers Game Online Free | Logiqo',
     seoDescription:
       'Play checkers online free. Jump, capture, and crown kings in your browser on desktop or mobile.',
     intro:
@@ -592,12 +592,12 @@ const bySlug: Record<string, GameSeoContent> = {
       'Do not rush kings if it weakens your back rank.',
     ],
     faqs: [
-      { q: 'Is checkers free on PlayHub?', a: 'Yes. Play online without downloading an app.' },
+      { q: 'Is checkers free on Logiqo?', a: 'Yes. Play online without downloading an app.' },
       { q: 'Does it work on phones?', a: 'Yes. Touch selection works on mobile boards.' },
     ],
   },
   'tic-tac-toe': {
-    seoTitle: 'Tic Tac Toe Online Free — Play vs AI or Friend | PlayHub',
+    seoTitle: 'Tic Tac Toe Online Free — Play vs AI or Friend | Logiqo',
     seoDescription:
       'Play tic tac toe online free against a friend or an unbeatable AI. Instant browser play on any device.',
     intro:
@@ -622,7 +622,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'connect-four': {
-    seoTitle: 'Connect Four Online Free | PlayHub',
+    seoTitle: 'Connect Four Online Free | Logiqo',
     seoDescription:
       'Drop discs and connect four in a line. Free Connect Four online for desktop and mobile browsers.',
     intro:
@@ -647,7 +647,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'code-breaker': {
-    seoTitle: 'Code Breaker Game Online Free — Logic Puzzle | PlayHub',
+    seoTitle: 'Code Breaker Game Online Free — Logic Puzzle | Logiqo',
     seoDescription:
       'Crack a secret colour code with logic feedback. Free code breaker / Mastermind-style game online.',
     intro:
@@ -672,7 +672,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'math-challenge': {
-    seoTitle: 'Math Challenge Online Free — Speed Arithmetic | PlayHub',
+    seoTitle: 'Math Challenge Online Free — Speed Arithmetic | Logiqo',
     seoDescription:
       'Answer timed maths questions and improve speed. Free math challenge game online for browsers and phones.',
     intro:
@@ -697,7 +697,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'reaction-test': {
-    seoTitle: 'Reaction Time Test Online Free | PlayHub',
+    seoTitle: 'Reaction Time Test Online Free | Logiqo',
     seoDescription:
       'Measure your reaction time in milliseconds. Free reaction time test online — tap when the screen changes.',
     intro:
@@ -722,7 +722,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'simon-says': {
-    seoTitle: 'Simon Says Memory Game Online Free | PlayHub',
+    seoTitle: 'Simon Says Memory Game Online Free | Logiqo',
     seoDescription:
       'Repeat growing light and sound sequences in this free Simon Says game online. Train memory on any device.',
     intro:
@@ -747,7 +747,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'brain-teasers': {
-    seoTitle: 'Brain Games Online Free — Brain Teasers Quiz | PlayHub',
+    seoTitle: 'Brain Games Online Free — Brain Teasers Quiz | Logiqo',
     seoDescription:
       'Solve logic, pattern, and reasoning brain teasers online free. 100+ puzzles in a browser quiz format.',
     intro:
@@ -768,11 +768,11 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
     faqs: [
       { q: 'Are these free brain games online?', a: 'Yes. Brain Teasers is free to play in your browser.' },
-      { q: 'Do I need to download anything?', a: 'No. Everything runs as HTML5 on PlayHub.' },
+      { q: 'Do I need to download anything?', a: 'No. Everything runs as HTML5 on Logiqo.' },
     ],
   },
   'word-guess': {
-    seoTitle: 'Word Guessing Game Online Free — Five Letter Word | PlayHub',
+    seoTitle: 'Word Guessing Game Online Free — Five Letter Word | Logiqo',
     seoDescription:
       'Guess the five-letter word in six tries. Free word guessing game online with an on-screen keyboard for mobile.',
     intro:
@@ -797,7 +797,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   hangman: {
-    seoTitle: 'Hangman Game Online Free | PlayHub',
+    seoTitle: 'Hangman Game Online Free | Logiqo',
     seoDescription:
       'Guess the word one letter at a time in free Hangman online. On-screen keyboard included for phones and tablets.',
     intro:
@@ -822,7 +822,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   anagram: {
-    seoTitle: 'Word Scramble / Anagram Game Online Free | PlayHub',
+    seoTitle: 'Word Scramble / Anagram Game Online Free | Logiqo',
     seoDescription:
       'Rearrange letter tiles to find the word in this free anagram game online. Drag, tap, or type your solution.',
     intro:
@@ -847,7 +847,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   crossword: {
-    seoTitle: 'Free Crossword Puzzle Online | PlayHub',
+    seoTitle: 'Free Crossword Puzzle Online | Logiqo',
     seoDescription:
       'Solve across and down clues in a free crossword puzzle online. Click a cell and type — works on desktop and mobile.',
     intro:
@@ -872,7 +872,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'typing-test': {
-    seoTitle: 'Online Typing Speed Test Free — WPM Checker | PlayHub',
+    seoTitle: 'Online Typing Speed Test Free — WPM Checker | Logiqo',
     seoDescription:
       'Measure WPM, accuracy, and CPM with a free online typing speed test. Browser-based — no download.',
     intro:
@@ -897,7 +897,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   trivia: {
-    seoTitle: 'Trivia Quiz Online Free — Fun General Trivia | PlayHub',
+    seoTitle: 'Trivia Quiz Online Free — Fun General Trivia | Logiqo',
     seoDescription:
       'Play a free trivia quiz online with 200+ questions across many topics. Instant browser play on phone or desktop.',
     intro:
@@ -922,7 +922,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'general-knowledge': {
-    seoTitle: 'General Knowledge Quiz Online Free | PlayHub',
+    seoTitle: 'General Knowledge Quiz Online Free | Logiqo',
     seoDescription:
       'Test science, history, geography, culture and sport in a free general knowledge quiz online.',
     intro:
@@ -947,7 +947,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'flag-guess': {
-    seoTitle: 'Flag Quiz Online Free — Guess the Country | PlayHub',
+    seoTitle: 'Flag Quiz Online Free — Guess the Country | Logiqo',
     seoDescription:
       'Name the country from its flag in this free flag guessing quiz online. Learn mode included.',
     intro:
@@ -967,12 +967,12 @@ const bySlug: Record<string, GameSeoContent> = {
       'Study similar flags in pairs so you can tell them apart.',
     ],
     faqs: [
-      { q: 'How many flags are included?', a: 'PlayHub’s flag set includes dozens of countries for quiz rounds.' },
+      { q: 'How many flags are included?', a: 'Logiqo’s flag set includes dozens of countries for quiz rounds.' },
       { q: 'Is the flag quiz free?', a: 'Yes. Play online with no download.' },
     ],
   },
   'guess-the-number': {
-    seoTitle: 'Guess the Number Game Online Free | PlayHub',
+    seoTitle: 'Guess the Number Game Online Free | Logiqo',
     seoDescription:
       'Find the secret number with higher/lower hints. Free number guessing game online for quick brain breaks.',
     intro:
@@ -997,7 +997,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'word-scramble': {
-    seoTitle: 'Word Scramble Game Online Free | PlayHub',
+    seoTitle: 'Word Scramble Game Online Free | Logiqo',
     seoDescription:
       'Unscramble letters before time runs out. Free word scramble game online with keyboard play.',
     intro:
@@ -1022,7 +1022,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'science-quiz': {
-    seoTitle: 'Science Quiz Online Free — Physics Chemistry Biology | PlayHub',
+    seoTitle: 'Science Quiz Online Free — Physics Chemistry Biology | Logiqo',
     seoDescription:
       'Take a free science quiz online covering physics, chemistry, biology and astronomy. Browser play on any device.',
     intro:
@@ -1041,7 +1041,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'math-quiz': {
-    seoTitle: 'Mathematics Quiz Online Free | PlayHub',
+    seoTitle: 'Mathematics Quiz Online Free | Logiqo',
     seoDescription:
       'Practice arithmetic, algebra and geometry in a free mathematics quiz online. Instant browser play.',
     intro:
@@ -1060,7 +1060,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'history-quiz': {
-    seoTitle: 'History Quiz Online Free | PlayHub',
+    seoTitle: 'History Quiz Online Free | Logiqo',
     seoDescription:
       'Test world, ancient, medieval and modern history in a free history quiz online.',
     intro:
@@ -1079,7 +1079,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'geography-quiz': {
-    seoTitle: 'Geography Quiz Online Free — Capitals Countries | PlayHub',
+    seoTitle: 'Geography Quiz Online Free — Capitals Countries | Logiqo',
     seoDescription:
       'Free geography quiz online: countries, capitals, rivers, mountains and landmarks. Play in your browser.',
     intro:
@@ -1098,7 +1098,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'sports-quiz': {
-    seoTitle: 'Sports Quiz Online Free | PlayHub',
+    seoTitle: 'Sports Quiz Online Free | Logiqo',
     seoDescription:
       'Cricket, football, tennis, Olympics and more in a free sports quiz online. Play instantly in your browser.',
     intro:
@@ -1112,12 +1112,12 @@ const bySlug: Record<string, GameSeoContent> = {
     rules: ['Questions use established sports facts.', 'Score counts correct answers.'],
     tips: ['Note event years carefully.', 'Distinguish similar tournament names.'],
     faqs: [
-      { q: 'Is the sports quiz free?', a: 'Yes. Play online free on PlayHub.' },
+      { q: 'Is the sports quiz free?', a: 'Yes. Play online free on Logiqo.' },
       { q: 'Which sports are included?', a: 'Cricket, football, tennis, Olympics, and more.' },
     ],
   },
   'technology-quiz': {
-    seoTitle: 'Technology Quiz Online Free — AI Computers Internet | PlayHub',
+    seoTitle: 'Technology Quiz Online Free — AI Computers Internet | Logiqo',
     seoDescription:
       'Free technology quiz online covering computers, AI, robotics, internet and electronics.',
     intro:
@@ -1136,7 +1136,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'computer-quiz': {
-    seoTitle: 'Computer Knowledge Quiz Online Free | PlayHub',
+    seoTitle: 'Computer Knowledge Quiz Online Free | Logiqo',
     seoDescription:
       'Hardware, software, networking, databases and shortcuts in a free computer knowledge quiz online.',
     intro:
@@ -1155,7 +1155,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'grammar-quiz': {
-    seoTitle: 'English Grammar Quiz Online Free | PlayHub',
+    seoTitle: 'English Grammar Quiz Online Free | Logiqo',
     seoDescription:
       'Practice tenses, articles, voice and speech in a free English grammar quiz online.',
     intro:
@@ -1174,7 +1174,7 @@ const bySlug: Record<string, GameSeoContent> = {
     ],
   },
   'movie-quiz': {
-    seoTitle: 'Movie Quiz Online Free — Film Trivia | PlayHub',
+    seoTitle: 'Movie Quiz Online Free — Film Trivia | Logiqo',
     seoDescription:
       'Films, directors, genres and world cinema in a free movie quiz online. Play in your browser.',
     intro:
@@ -1188,12 +1188,12 @@ const bySlug: Record<string, GameSeoContent> = {
     rules: ['One correct option per question.', 'Topics mix classic and popular cinema.'],
     tips: ['Remember director–film pairings.', 'Pay attention to release eras.'],
     faqs: [
-      { q: 'Is the movie quiz free?', a: 'Yes. Free browser play on PlayHub.' },
+      { q: 'Is the movie quiz free?', a: 'Yes. Free browser play on Logiqo.' },
       { q: 'Do I need an account?', a: 'No. Just open the game and start.' },
     ],
   },
   'animal-quiz': {
-    seoTitle: 'Animal Quiz Online Free — Wildlife Trivia | PlayHub',
+    seoTitle: 'Animal Quiz Online Free — Wildlife Trivia | Logiqo',
     seoDescription:
       'Mammals, birds, reptiles, sea life and insects in a free animal quiz online. Fun for all ages.',
     intro:
@@ -1215,15 +1215,15 @@ const bySlug: Record<string, GameSeoContent> = {
 
 function fallbackFromMeta(g: GameMeta): GameSeoContent {
   return {
-    seoTitle: `${g.title} — Play Free Online | PlayHub`,
+    seoTitle: `${g.title} — Play Free Online | Logiqo`,
     seoDescription: `${g.description} Play ${g.title} free in your browser — no download.`,
-    intro: `${g.title} is a free browser game on PlayHub. ${g.description}`,
+    intro: `${g.title} is a free browser game on Logiqo. ${g.description}`,
     howToPlay: ['Open the game and follow on-screen instructions.', 'Use the How to play button for controls.', 'Restart anytime from the toolbar.'],
     controls: g.controls,
     rules: ['Follow the on-screen objectives for this game.', 'Use Pause when available.'],
     tips: ['Start on an easier setting if one is offered.', 'Read the How to play panel once before competitive runs.'],
     faqs: [
-      { q: `Is ${g.title} free?`, a: 'Yes. PlayHub games are free to play in your browser.' },
+      { q: `Is ${g.title} free?`, a: 'Yes. Logiqo games are free to play in your browser.' },
       { q: `Can I play ${g.title} on mobile?`, a: 'Yes. Games are built to work on phones and tablets.' },
     ],
   };
@@ -1234,8 +1234,8 @@ export function getGameSeo(slug: string): GameSeoContent {
   if (bySlug[slug]) return bySlug[slug];
   if (g) return fallbackFromMeta(g);
   return {
-    seoTitle: 'Play Free Online Games | PlayHub',
-    seoDescription: 'Play free browser games on PlayHub.',
+    seoTitle: 'Play Free Online Games | Logiqo',
+    seoDescription: 'Play free browser games on Logiqo.',
     intro: '',
     howToPlay: [],
     controls: '',

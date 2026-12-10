@@ -120,13 +120,13 @@ export default function Hangman() {
     >
       <div className="hm-layout">
         <svg viewBox="0 0 200 220" className="hm-svg" aria-label={`${parts} of ${MAX_WRONG} parts drawn`}>
-          <g stroke="#8b93c9" strokeWidth="6" strokeLinecap="round" fill="none">
+          <g stroke="#a89c86" strokeWidth="6" strokeLinecap="round" fill="none">
             <line x1="20" y1="210" x2="180" y2="210" />
             <line x1="50" y1="210" x2="50" y2="20" />
             <line x1="50" y1="20" x2="140" y2="20" />
             <line x1="140" y1="20" x2="140" y2="45" />
           </g>
-          <g stroke="#f8fafc" strokeWidth="5" strokeLinecap="round" fill="none">
+          <g stroke="#f4eee2" strokeWidth="5" strokeLinecap="round" fill="none">
             {parts > 0 && <circle cx="140" cy="65" r="20" className="hm-part" />}
             {parts > 1 && <line x1="140" y1="85" x2="140" y2="140" className="hm-part" />}
             {parts > 2 && <line x1="140" y1="100" x2="115" y2="122" className="hm-part" />}

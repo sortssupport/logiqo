@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" viewBox="0 0 720 200" role="img" aria-label="Logiqo">
+  <rect width="720" height="200" fill="#f2ece0"/>
+  <g transform="translate(36 36) scale(2)">
+    <rect x="5" y="6" width="56" height="56" rx="14" fill="#1d1a16"/><rect x="2" y="2" width="56" height="56" rx="14" fill="#e2552d" stroke="#1d1a16" stroke-width="3"/><rect x="46" y="9" width="6" height="6" fill="#e8ad2a" stroke="#1d1a16" stroke-width="2"/><rect x="40" y="40" width="9" height="9" fill="#f2ece0" stroke="#1d1a16" stroke-width="3"/><rect x="49" y="49" width="6" height="6" fill="#f2ece0" stroke="#1d1a16" stroke-width="2.5"/><circle cx="28" cy="28" r="17" fill="#f2ece0" stroke="#1d1a16" stroke-width="3"/><circle cx="28" cy="28" r="9.5" fill="#e2552d" stroke="#1d1a16" stroke-width="3"/><path d="M25.5 23.5 33.5 28l-8 4.5z" fill="#1d1a16" stroke="#1d1a16" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+  <text x="200" y="118" font-family="Archivo, 'Arial Black', Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-2" fill="#1d1a16">Logi<tspan fill="#e2552d">q</tspan>o</text>
+  <text x="204" y="160" font-family="'JetBrains Mono', Consolas, monospace" font-size="20" letter-spacing="3" fill="#6b6255">50 GAMES · ARCADE · PUZZLE · BRAIN</text>
+</svg>

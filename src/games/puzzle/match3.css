@@ -1,6 +1,6 @@
 .m3-progress { height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; max-width: 480px; margin: 0 auto 10px; }
 .m3-progress div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.3s; }
-.m3-board { position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; margin: 0 auto; background: radial-gradient(circle at 30% 20%, #2a2f5a, #151832); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; touch-action: none; user-select: none; box-shadow: var(--shadow); }
+.m3-board { position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; margin: 0 auto; background: #23201c; border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; touch-action: none; user-select: none; box-shadow: var(--shadow); }
 .m3-gem { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; padding: 6%; border: 0; background: transparent; cursor: pointer; transition: transform 0.22s ease-in; display: flex; align-items: center; justify-content: center; }
 .m3-gem .shape { display: block; width: 78%; height: 78%; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.25), inset 0 3px 0 rgba(255, 255, 255, 0.4); transition: transform 0.15s; }
 .m3-gem.sel .shape { transform: scale(1.18); filter: brightness(1.25); outline: 2px solid #fff; outline-offset: 3px; }

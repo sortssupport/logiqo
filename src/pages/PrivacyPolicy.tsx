@@ -4,9 +4,9 @@ import { breadcrumbJsonLd, useSeo } from '../lib/seo';
 
 export default function PrivacyPolicy() {
   useSeo({
-    title: 'Privacy Policy | PlayHub',
+    title: 'Privacy Policy | Logiqo',
     description:
-      'PlayHub privacy policy: how browser games work, advertising cookies, Google advertising services, and your controls.',
+      'Logiqo privacy policy: how browser games work, advertising cookies, Google advertising services, and your controls.',
     path: '/privacy-policy',
     jsonLd: breadcrumbJsonLd([
       { name: 'Home', path: '/' },
@@ -26,8 +26,8 @@ export default function PrivacyPolicy() {
 
       <h2>Overview</h2>
       <p>
-        PlayHub (“we”, “us”) provides free browser games from a static website. This policy explains what information may be processed
-        when you visit PlayHub, including when advertising is enabled.
+        Logiqo (“we”, “us”) provides free browser games from a static website. This policy explains what information may be processed
+        when you visit Logiqo, including when advertising is enabled.
       </p>
 
       <h2>Gameplay data</h2>
@@ -38,7 +38,7 @@ export default function PrivacyPolicy() {
 
       <h2>Advertising and third-party cookies</h2>
       <p>
-        PlayHub may display advertisements through <strong>Google AdSense</strong> (or Google advertising services) when a valid
+        Logiqo may display advertisements through <strong>Google AdSense</strong> (or Google advertising services) when a valid
         publisher configuration is active. Google and its partners may use cookies and similar technologies to:
       </p>
       <ul>
@@ -48,7 +48,7 @@ export default function PrivacyPolicy() {
       </ul>
       <p>
         These technologies are controlled by third parties. When ads are enabled, this site may set or allow advertising cookies —
-        we do <strong>not</strong> claim that PlayHub is cookie-free in that configuration.
+        we do <strong>not</strong> claim that Logiqo is cookie-free in that configuration.
       </p>
       <p>
         Learn more about Google advertising and how to control ads:{' '}
@@ -64,7 +64,7 @@ export default function PrivacyPolicy() {
 
       <h2>Consent</h2>
       <p>
-        In regions where consent is required for advertising cookies, PlayHub may show a consent prompt before loading personalized
+        In regions where consent is required for advertising cookies, Logiqo may show a consent prompt before loading personalized
         advertising scripts. You can accept or decline advertising cookies. Declining may limit or prevent ad delivery while still
         allowing you to play games.
       </p>
@@ -72,7 +72,7 @@ export default function PrivacyPolicy() {
       <h2>Analytics</h2>
       <p>
         Google Analytics 4 is not loaded by default. If a site operator later enables analytics with an explicit measurement ID,
-        usage data may be collected according to Google’s terms. Until then, PlayHub does not send analytics events.
+        usage data may be collected according to Google’s terms. Until then, Logiqo does not send analytics events.
       </p>
 
       <h2>Contact information</h2>

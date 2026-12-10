@@ -3,8 +3,8 @@ import { useSeo } from '../lib/seo';
 
 export default function NotFound() {
   useSeo({
-    title: 'Page not found | PlayHub',
-    description: 'This page does not exist on PlayHub.',
+    title: 'Page not found | Logiqo',
+    description: 'This page does not exist on Logiqo.',
     path: '/404',
     noindex: true,
   });

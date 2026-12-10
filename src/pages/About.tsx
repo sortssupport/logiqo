@@ -3,9 +3,9 @@ import { breadcrumbJsonLd, useSeo } from '../lib/seo';
 
 export default function About() {
   useSeo({
-    title: 'About PlayHub — Free Browser Games',
+    title: 'About Logiqo — Free Browser Games',
     description:
-      'PlayHub is a free HTML5 gaming site with 50 arcade, puzzle, brain, word and quiz games. No sign-up, no downloads, nothing permanently saved.',
+      'Logiqo is a free HTML5 gaming site with 50 arcade, puzzle, brain, word and quiz games. No sign-up, no downloads, nothing permanently saved.',
     path: '/about',
     jsonLd: breadcrumbJsonLd([
       { name: 'Home', path: '/' },
@@ -20,9 +20,9 @@ export default function About() {
         <span>/</span>
         <span>About</span>
       </nav>
-      <h1>About PlayHub</h1>
+      <h1>About Logiqo</h1>
       <p>
-        PlayHub is a static, frontend-only collection of <strong>50 free browser games</strong>. Play arcade classics, puzzles, brain
+        Logiqo is a static, frontend-only collection of <strong>50 free browser games</strong>. Play arcade classics, puzzles, brain
         trainers, word challenges and quizzes instantly — no installs, no accounts, and no permanent game-data storage.
       </p>
       <h2>What you can play</h2>
@@ -43,14 +43,14 @@ export default function About() {
           <Link to="/category/quiz">Quizzes</Link> — science, geography, grammar and more
         </li>
       </ul>
-      <h2>How PlayHub works</h2>
+      <h2>How Logiqo works</h2>
       <p>
         Every game runs locally in your browser as HTML5. Scores and progress live only in memory for your current tab and reset when
         you close it. We do not require registration.
       </p>
       <h2>Advertising</h2>
       <p>
-        PlayHub is prepared for Google AdSense. When advertising is enabled with a real publisher configuration, third-party ads may
+        Logiqo is prepared for Google AdSense. When advertising is enabled with a real publisher configuration, third-party ads may
         appear in labeled placements. See the <Link to="/privacy-policy">Privacy Policy</Link> for details.
       </p>
       <p>

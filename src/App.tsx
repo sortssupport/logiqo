@@ -15,10 +15,10 @@ import Terms from './pages/Terms';
 
 function Brand({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <Link to="/" className="brand" aria-label="PlayHub home" onClick={onNavigate}>
+    <Link to="/" className="brand" aria-label="Logiqo home" onClick={onNavigate}>
       <img src="/favicon.svg" alt="" className="brand-logo" width={34} height={34} />
       <span>
-        Play<b>Hub</b>
+        Logi<b>q</b>o
       </span>
     </Link>
   );
@@ -73,11 +73,6 @@ export default function App() {
   return (
     <div className="app">
       <SkipLink />
-      <div className="backdrop" aria-hidden>
-        <div className="blob blob-1" />
-        <div className="blob blob-2" />
-        <div className="blob blob-3" />
-      </div>
       <header className="topbar">
         <Brand />
         <nav className="topnav" aria-label="Primary">

@@ -4,8 +4,8 @@ import { breadcrumbJsonLd, useSeo } from '../lib/seo';
 
 export default function Contact() {
   useSeo({
-    title: 'Contact PlayHub',
-    description: 'Contact PlayHub about free browser games, privacy, or advertising inquiries.',
+    title: 'Contact Logiqo',
+    description: 'Contact Logiqo about free browser games, privacy, or advertising inquiries.',
     path: '/contact',
     jsonLd: breadcrumbJsonLd([
       { name: 'Home', path: '/' },
@@ -29,7 +29,7 @@ export default function Contact() {
       </p>
       <p className="muted">
         Set <code>VITE_CONTACT_EMAIL</code> when deploying with your real address. This page does not submit forms to a server —
-        PlayHub remains frontend-only.
+        Logiqo remains frontend-only.
       </p>
       <p>
         You may also review our <Link to="/privacy-policy">Privacy Policy</Link> and <Link to="/terms-and-conditions">Terms</Link>.

@@ -16,7 +16,7 @@ export default function GamesIndex() {
   }, [q]);
 
   useSeo({
-    title: 'All Free Online Games — PlayHub Browser Games',
+    title: 'All Free Online Games — Logiqo Browser Games',
     description:
       'Browse 50 free HTML5 games: arcade, puzzle, brain, word and quiz. Play free online games without download on mobile, tablet or desktop.',
     path: '/games',

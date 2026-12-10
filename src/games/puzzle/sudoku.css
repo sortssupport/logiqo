@@ -1,14 +1,14 @@
 .sudoku-layout { display: flex; gap: 20px; align-items: flex-start; justify-content: center; flex-wrap: wrap; }
 .sudoku-board-wrap { position: relative; width: 100%; max-width: 480px; }
-.sudoku-board { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr)); aspect-ratio: 1; background: var(--surface); border: 3px solid #8b93c9; border-radius: 10px; overflow: hidden; }
+.sudoku-board { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr)); aspect-ratio: 1; background: var(--surface); border: 3px solid #a89c86; border-radius: 10px; overflow: hidden; }
 .sudoku-board.loading { display: flex; align-items: center; justify-content: center; color: var(--muted); }
 .sudoku-board.blurred { filter: blur(10px); }
 .sudoku-cell { border: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: clamp(1rem, 4.6vw, 1.6rem); font-weight: 600; padding: 0; cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center; }
-.sudoku-cell.br { border-right: 3px solid #8b93c9; }
-.sudoku-cell.bb { border-bottom: 3px solid #8b93c9; }
+.sudoku-cell.br { border-right: 3px solid #a89c86; }
+.sudoku-cell.bb { border-bottom: 3px solid #a89c86; }
 .sudoku-cell.given { color: #e5e7ff; font-weight: 800; }
 .sudoku-cell.user { color: #7dd3fc; }
-.sudoku-cell.peer { background: #222846; }
+.sudoku-cell.peer { background: #2c2823; }
 .sudoku-cell.same { background: #33306b; }
 .sudoku-cell.sel { background: #4c3fb0; }
 .sudoku-cell.conflict { color: #fca5a5; }

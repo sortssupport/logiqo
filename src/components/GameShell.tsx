@@ -63,15 +63,17 @@ export function GameShell({
           </Button>
         </div>
       </header>
-      {stats.length > 0 && (
-        <div className="stats-bar">
-          {stats.map((s) => (
-            <Stat key={s.label} {...s} />
-          ))}
-        </div>
-      )}
-      {toolbar && <div className="toolbar">{toolbar}</div>}
-      <div className="stage-area">{children}</div>
+      <div className="screen">
+        {stats.length > 0 && (
+          <div className="stats-bar">
+            {stats.map((s) => (
+              <Stat key={s.label} {...s} />
+            ))}
+          </div>
+        )}
+        {toolbar && <div className="toolbar">{toolbar}</div>}
+        <div className="stage-area">{children}</div>
+      </div>
       <Modal open={help} onClose={() => setHelp(false)} title={`How to play ${title}`}>
         <div className="instructions">
           {instructions}

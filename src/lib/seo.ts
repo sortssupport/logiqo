@@ -37,7 +37,7 @@ function setCanonical(href: string) {
 }
 
 function setJsonLd(data: Record<string, unknown> | Record<string, unknown>[] | undefined) {
-  const id = 'playhub-jsonld';
+  const id = 'logiqo-jsonld';
   let el = document.getElementById(id) as HTMLScriptElement | null;
   if (!data) {
     el?.remove();

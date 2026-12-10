@@ -1,4 +1,4 @@
-# PlayHub — Final Testing Report
+# Logiqo — Final Testing Report
 
 Tested 2026-12-09 against the production build (`npm run build` → `vite preview`).
 

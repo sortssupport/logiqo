@@ -1,8 +1,8 @@
 .ms-scroll { overflow-x: auto; padding-bottom: 6px; }
 .ms-board { display: grid; gap: 2px; width: max-content; margin: 0 auto; background: var(--border); padding: 2px; border-radius: 8px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.ms-cell { width: var(--ms-cell); height: var(--ms-cell); border: 0; border-radius: 3px; background: linear-gradient(145deg, #3d4677, #2c3358); color: var(--text); font-weight: 800; font-size: calc(var(--ms-cell) * 0.5); cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; touch-action: manipulation; }
+.ms-cell { width: var(--ms-cell); height: var(--ms-cell); border: 0; border-radius: 3px; background: #4a4339; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25); color: var(--text); font-weight: 800; font-size: calc(var(--ms-cell) * 0.5); cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; touch-action: manipulation; }
 .ms-cell:hover:not(.open) { background: #4a5590; }
-.ms-cell.open { background: #161a30; cursor: default; }
+.ms-cell.open { background: #1f1c18; box-shadow: none; cursor: default; }
 .ms-cell.exploded { background: #b91c1c; }
 .ms-cell.wrongflag { background: #78350f; }
 .ms-banner { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px; border-radius: 10px; margin-bottom: 12px; font-weight: 700; flex-wrap: wrap; }

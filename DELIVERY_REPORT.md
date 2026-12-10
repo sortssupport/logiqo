@@ -1,4 +1,4 @@
-# PlayHub — SEO + AdSense + Responsive Delivery Report
+# Logiqo — SEO + AdSense + Responsive Delivery Report
 
 Date: 10 December 2026  
 Build: `npm run typecheck` · `npm test` (87 passed) · `npm run build` — success
@@ -17,7 +17,7 @@ Build: `npm run typecheck` · `npm test` (87 passed) · `npm run build` — succ
 
 - Build emits `dist/sitemap.xml` with home, `/games`, 5 categories, 50 games, about, privacy, terms, contact (**61 URLs**).
 - `dist/robots.txt`: `Allow: /`, `Disallow: /404`, Sitemap absolute URL from `SITE_URL` / `VITE_SITE_URL`.
-- Default origin: `https://playhub.example.com` — set real domain before Search Console submission.
+- Default origin: `https://logiqo.example.com` — set real domain before Search Console submission.
 
 ## 3. Metadata verification
 
@@ -42,7 +42,7 @@ Build: `npm run typecheck` · `npm test` (87 passed) · `npm run build` — succ
 - Components: `AdUnit`, `ResponsiveAd`, `HeaderAd`, `HomepageAd`, `GamePageAd`, `SidebarAd`, `FooterAd`, `InContentAd`, list/category helpers.
 - Ads **do not load** until `VITE_ADSENSE_CLIENT` matches `ca-pub-…` and slot env vars are set.
 - Unconfigured mode: labeled empty reserved boxes (not fake creatives).
-- Consent banner + first-party cookie `playhub_ad_consent` for regions that likely need consent; AdSense script gated on consent ≠ declined.
+- Consent banner + first-party cookie `logiqo_ad_consent` for regions that likely need consent; AdSense script gated on consent ≠ declined.
 
 ## 6. Ad placement map
 

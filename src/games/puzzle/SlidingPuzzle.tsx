@@ -141,7 +141,7 @@ export default function SlidingPuzzle() {
                   fontWeight: 800,
                   fontSize: `clamp(1rem, ${18 / n}vw, ${4.2 / n}rem)`,
                   color: '#fff',
-                  background: v === i + 1 ? 'linear-gradient(145deg,#22c55e,#15803d)' : 'linear-gradient(145deg,#7c5cff,#4f46e5)',
+                  background: v === i + 1 ? '#2f9e57' : '#e2552d',
                   boxShadow: 'inset 0 -4px 0 rgba(0,0,0,.25)',
                   touchAction: 'manipulation',
                 }}

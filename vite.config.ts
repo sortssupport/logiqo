@@ -3,7 +3,7 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { CATEGORIES, GAMES } from './src/games/meta.js';
 
-const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://playhub.example.com').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://logiqo.example.com').replace(/\/$/, '');
 const ADSENSE_CLIENT = (process.env.VITE_ADSENSE_CLIENT || '').trim();
 
 /** Emits sitemap.xml, robots.txt, and ads.txt at build time. */
@@ -47,7 +47,7 @@ function seoFiles(): Plugin {
       });
       const adsTxt = ADSENSE_CLIENT
         ? `google.com, ${ADSENSE_CLIENT.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`
-        : `# PlayHub ads.txt — replace with your publisher line after AdSense approval:\n# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0\n`;
+        : `# Logiqo ads.txt — replace with your publisher line after AdSense approval:\n# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0\n`;
       this.emitFile({ type: 'asset', fileName: 'ads.txt', source: adsTxt });
     },
   };

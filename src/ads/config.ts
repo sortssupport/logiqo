@@ -45,6 +45,6 @@ export function getAdSlot(key: AdSlotKey): string | null {
 }
 
 /** Consent cookie name (first-party). Not used for game scores. */
-export const CONSENT_COOKIE = 'playhub_ad_consent';
+export const CONSENT_COOKIE = 'logiqo_ad_consent';
 
 export const CONSENT_MAX_AGE_DAYS = 180;
