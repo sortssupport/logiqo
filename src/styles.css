@@ -477,6 +477,12 @@ select option { background: var(--surface); color: var(--text); }
 .legal-page ul { padding-left: 1.2rem; }
 .legal-page li::marker { color: var(--tomato); }
 .legal-page a { text-decoration: underline; text-decoration-thickness: 2px; }
+.contact-support-card {
+  margin: 22px 0 32px; padding: clamp(16px, 3vw, 24px); border: 2px solid var(--ink); border-radius: 12px;
+  background: var(--bg); box-shadow: 5px 5px 0 var(--ink);
+}
+.contact-support-card h2 { margin: 0 0 8px; }
+.contact-support-card p:last-child { margin-bottom: 0; }
 .contact-email { font-size: 1.3rem; font-weight: 800; }
 .related-cats { margin-top: 36px; border-top: 2px solid var(--ink); }
 
