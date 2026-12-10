@@ -16,6 +16,7 @@ Build: `npm run typecheck` · `npm test` (88 passed) · `npm run build` — succ
 ## 2. Sitemap and robots.txt status
 
 - Build emits only `dist/sitemap-index.xml`, a valid sitemap `<urlset>` containing home, `/games`, 5 categories, 50 games, about, privacy, terms, disclaimer, and contact (**62 URLs**).
+- The retired `/sitemap.xml` path permanently redirects to `/sitemap-index.xml`.
 - `dist/robots.txt`: `Allow: /`, `Disallow: /404`, Sitemap absolute URL from `SITE_URL` / `VITE_SITE_URL`.
 - Default origin: `https://logiqo.sortstoolstack.in`; override through `SITE_URL` / `VITE_SITE_URL` when needed.
 - Build pre-renders route-specific metadata and JSON-LD to homepage, game, category, legal, and `404.html` outputs.
