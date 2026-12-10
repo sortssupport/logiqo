@@ -5,6 +5,7 @@ import { type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { CATEGORIES, GAMES } from './src/games/meta.js';
+import { CATEGORY_CONTENT } from './src/data/categoryContent.js';
 import { getGameSeo } from './src/data/seoContent.js';
 
 const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://logiqo.sortstoolstack.in').replace(/\/+$/, '');
@@ -37,6 +38,18 @@ function breadcrumb(items: { name: string; path: string }[]) {
       position: index + 1,
       name: item.name,
       item: routeUrl(item.path),
+    })),
+  };
+}
+
+function faqPage(faqs: { q: string; a: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
     })),
   };
 }
@@ -132,14 +145,28 @@ function staticPageBody(path: string): string | undefined {
 }
 
 function gameBody(game: (typeof GAMES)[number], content: ReturnType<typeof getGameSeo>) {
-  return `<main class="wrap game-seo"><nav aria-label="Breadcrumb"><a href="${routeUrl('/')}">Home</a> / <a href="${routeUrl('/games')}">Games</a> / ${escapeHtml(game.category)} / ${escapeHtml(game.title)}</nav><h1>${escapeHtml(game.title)} — Free Online Game</h1><p>${escapeHtml(content.intro)}</p><section><h2>How to play</h2><ol>${content.howToPlay.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol></section><section><h2>Controls</h2><p>${escapeHtml(content.controls)}</p></section><section><h2>Rules</h2><ul>${content.rules.map((rule) => `<li>${escapeHtml(rule)}</li>`).join('')}</ul></section><section><h2>Tips and strategies</h2><ul>${content.tips.map((tip) => `<li>${escapeHtml(tip)}</li>`).join('')}</ul></section><section><h2>Frequently asked questions</h2>${content.faqs.map((faq) => `<details><summary>${escapeHtml(faq.q)}</summary><p>${escapeHtml(faq.a)}</p></details>`).join('')}</section></main>`;
+  const sameCategory = GAMES.filter((candidate) => candidate.category === game.category && candidate.slug !== game.slug);
+  const start = (game.id * 7) % Math.max(1, sameCategory.length);
+  const related = [...sameCategory.slice(start), ...sameCategory.slice(0, start)].slice(0, 5);
+  const deepDive = content.deepDive?.length
+    ? `<section><h2>Reading the game and refining your approach</h2>${content.deepDive.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}</section>`
+    : '';
+  return `<main class="wrap game-seo"><nav aria-label="Breadcrumb"><a href="${routeUrl('/')}">Home</a> / <a href="${routeUrl('/games')}">Games</a> / ${escapeHtml(game.category)} / ${escapeHtml(game.title)}</nav><h1>${escapeHtml(game.title)} — Free Online Game</h1><p>${escapeHtml(content.intro)}</p><section><h2>How to play</h2><ol>${content.howToPlay.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol></section><section><h2>Controls</h2><p>${escapeHtml(content.controls)}</p></section><section><h2>Rules</h2><ul>${content.rules.map((rule) => `<li>${escapeHtml(rule)}</li>`).join('')}</ul></section><section><h2>Tips and strategies</h2><ul>${content.tips.map((tip) => `<li>${escapeHtml(tip)}</li>`).join('')}</ul></section>${deepDive}<section><h2>Frequently asked questions</h2>${content.faqs.map((faq) => `<details><summary>${escapeHtml(faq.q)}</summary><p>${escapeHtml(faq.a)}</p></details>`).join('')}</section><section><h2>Related ${escapeHtml(game.category)} games</h2><ul>${related.map((candidate) => `<li><a href="${routeUrl(`/games/${candidate.slug}`)}">${escapeHtml(candidate.title)}</a> — ${escapeHtml(candidate.description)}</li>`).join('')}</ul></section></main>`;
 }
 
 function categoryBody(slug: string) {
   const category = CATEGORIES.find((item) => item.slug === slug);
   if (!category) return '';
   const games = GAMES.filter((game) => game.category === category.id);
-  return `<main class="wrap page-category"><nav aria-label="Breadcrumb"><a href="${routeUrl('/')}">Home</a> / <a href="${routeUrl('/games')}">Games</a> / ${escapeHtml(category.label)}</nav><h1>${escapeHtml(CATEGORY_SEO[slug].title.split(' | ')[0])}</h1><p>${escapeHtml(CATEGORY_SEO[slug].description)}</p><p>${escapeHtml(category.blurb)}. Find a game that suits your time and mood, read the instructions, then play directly in your browser. The collection works on phones, tablets, and desktop screens without a download or account.</p><ul>${games.map((game) => `<li><a href="${routeUrl(`/games/${game.slug}`)}">${escapeHtml(game.title)}</a> — ${escapeHtml(game.description)} Controls: ${escapeHtml(game.controls)}.</li>`).join('')}</ul><p>Each game has its own instructions, rules, and practical tips on its game page. Scores are kept in the active tab and are not uploaded to a Logiqo game server. Browse other <a href="${routeUrl('/games')}">free online games</a> or return to the <a href="${routeUrl('/')}">Logiqo home page</a>.</p></main>`;
+  const content = CATEGORY_CONTENT[category.id];
+  const editorial = [
+    `<section><h2>About ${escapeHtml(category.label)} games</h2>${content.overview.map((text) => `<p>${escapeHtml(text)}</p>`).join('')}</section>`,
+    `<section><h2>Skills you can practise</h2>${content.skills.map((item) => `<p><strong>${escapeHtml(item.title)}:</strong> ${escapeHtml(item.text)}</p>`).join('')}</section>`,
+    `<section><h2>Choose by time and difficulty</h2>${content.choosing.map((item) => `<p><strong>${escapeHtml(item.title)}:</strong> ${escapeHtml(item.text)}</p>`).join('')}</section>`,
+    `<section><h2>Compare a few picks</h2>${content.comparisons.map((item) => `<p><strong><a href="${routeUrl(`/games/${item.gameSlug}`)}">${escapeHtml(item.title)}</a>:</strong> ${escapeHtml(item.text)}</p>`).join('')}</section>`,
+    `<section><h2>Frequently asked questions</h2>${content.faqs.map((item) => `<details><summary>${escapeHtml(item.q)}</summary><p>${escapeHtml(item.a)}</p></details>`).join('')}</section>`,
+  ].join('');
+  return `<main class="wrap page-category"><nav aria-label="Breadcrumb"><a href="${routeUrl('/')}">Home</a> / <a href="${routeUrl('/games')}">Games</a> / ${escapeHtml(category.label)}</nav><h1>${escapeHtml(CATEGORY_SEO[slug].title.split(' | ')[0])}</h1><p>${escapeHtml(CATEGORY_SEO[slug].description)}</p><p>${escapeHtml(category.blurb)}. Find a game that suits your time and mood, read the instructions, then play directly in your browser. The collection works on phones, tablets, and desktop screens without a download or account.</p><ul>${games.map((game) => `<li><a href="${routeUrl(`/games/${game.slug}`)}">${escapeHtml(game.title)}</a> — ${escapeHtml(game.description)} Controls: ${escapeHtml(game.controls)}.</li>`).join('')}</ul><article class="seo-block category-editorial">${editorial}</article><p>Each game has its own instructions, rules, and practical tips on its game page. Scores are kept in the active tab and are not uploaded to a Logiqo game server. Browse other <a href="${routeUrl('/games')}">free online games</a> or return to the <a href="${routeUrl('/')}">Logiqo home page</a>.</p></main>`;
 }
 
 const CATEGORY_SEO: Record<string, { title: string; description: string }> = {
@@ -207,11 +234,14 @@ const PAGE_SEO: RouteSeo[] = [
       path: `/category/${category.slug}`,
       title: seo.title,
       description: seo.description,
-      jsonLd: breadcrumb([
-        { name: 'Home', path: '/' },
-        { name: 'Games', path: '/games' },
-        { name: category.label, path: `/category/${category.slug}` },
-      ]),
+      jsonLd: [
+        breadcrumb([
+          { name: 'Home', path: '/' },
+          { name: 'Games', path: '/games' },
+          { name: category.label, path: `/category/${category.slug}` },
+        ]),
+        faqPage(CATEGORY_CONTENT[category.id].faqs),
+      ],
     };
   }),
   {
@@ -359,15 +389,7 @@ function seoFiles(): Plugin {
       for (const game of GAMES) {
         const content = getGameSeo(game.slug);
         const path = `/games/${game.slug}`;
-        const faq = {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: content.faqs.map((item) => ({
-            '@type': 'Question',
-            name: item.q,
-            acceptedAnswer: { '@type': 'Answer', text: item.a },
-          })),
-        };
+        const faq = faqPage(content.faqs);
         const videoGame = {
           '@context': 'https://schema.org',
           '@type': ['VideoGame', 'WebApplication'],

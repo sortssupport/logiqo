@@ -42,12 +42,21 @@ export function GameSeoSections({ game, content }: { game: GameMeta; content: Ga
         </ul>
       </section>
 
+      {content.deepDive && content.deepDive.length > 0 && (
+        <section className="seo-block game-guide-detail">
+          <h2>Reading the game and refining your approach</h2>
+          {content.deepDive.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </section>
+      )}
+
       {content.faqs.length > 0 && (
         <section className="seo-block" aria-labelledby={`faq-${game.slug}`}>
           <h2 id={`faq-${game.slug}`}>Frequently asked questions</h2>
           <div className="faq-list">
-            {content.faqs.map((f) => (
-              <details key={f.q} className="faq-item">
+            {content.faqs.map((f, index) => (
+              <details key={`${game.slug}-faq-${index}`} className="faq-item">
                 <summary>{f.q}</summary>
                 <p>{f.a}</p>
               </details>

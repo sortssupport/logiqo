@@ -2,8 +2,9 @@ import { Fragment } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { CategoryAd } from '../ads/AdUnit';
 import { GameCard, CAT_ICON } from '../components/GameCard';
+import { CATEGORY_CONTENT } from '../data/categoryContent';
 import { CATEGORIES, GAMES, categoryPath, slugToCategory } from '../games/meta';
-import { breadcrumbJsonLd, useSeo } from '../lib/seo';
+import { breadcrumbJsonLd, faqJsonLd, useSeo } from '../lib/seo';
 import NotFound from './NotFound';
 
 const SEO: Record<string, { title: string; description: string; h1: string; intro: string }> = {
@@ -55,16 +56,21 @@ export default function CategoryPage() {
   const seo = SEO[meta.slug];
   const list = GAMES.filter((g) => g.category === category);
   const path = categoryPath(category);
+  const content = CATEGORY_CONTENT[category];
+  const faq = faqJsonLd(content.faqs);
 
   useSeo({
     title: seo.title,
     description: seo.description,
     path,
-    jsonLd: breadcrumbJsonLd([
-      { name: 'Home', path: '/' },
-      { name: 'Games', path: '/games/' },
-      { name: meta.label, path },
-    ]),
+    jsonLd: [
+      breadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'Games', path: '/games/' },
+        { name: meta.label, path },
+      ]),
+      ...(faq ? [faq] : []),
+    ],
   });
 
   const mid = Math.ceil(list.length / 2);
@@ -100,6 +106,42 @@ export default function CategoryPage() {
           </Fragment>
         ))}
       </div>
+
+      <article className="seo-block category-editorial">
+        <section>
+          <h2>About {meta.label} games</h2>
+          {content.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </section>
+        <section>
+          <h2>Skills you can practise</h2>
+          {content.skills.map((item) => (
+            <p key={item.title}><strong>{item.title}:</strong> {item.text}</p>
+          ))}
+        </section>
+        <section>
+          <h2>Choose by time and difficulty</h2>
+          {content.choosing.map((item) => (
+            <p key={item.title}><strong>{item.title}:</strong> {item.text}</p>
+          ))}
+        </section>
+        <section>
+          <h2>Compare a few picks</h2>
+          {content.comparisons.map((item) => (
+            <p key={item.gameSlug}>
+              <strong><Link to={`/games/${item.gameSlug}/`}>{item.title}</Link>:</strong> {item.text}
+            </p>
+          ))}
+        </section>
+        <section className="category-faq">
+          <h2>Frequently asked questions</h2>
+          {content.faqs.map((item) => (
+            <details key={item.q}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </section>
+      </article>
 
       <section className="seo-block related-cats">
         <h2>More categories</h2>
