@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { organizationJsonLd as createOrganizationJsonLd } from '../data/ecosystem';
 import { absoluteUrl, routeUrl, SITE_NAME, SITE_URL } from './site';
 
 export interface SeoOptions {
@@ -71,7 +72,7 @@ export function useSeo({ title, description, path, type = 'website', image, noin
     setMeta('name', 'twitter:description', description);
     setMeta('name', 'twitter:image', img);
     setCanonical(url);
-    setJsonLd(jsonLd);
+    setJsonLd([orgJsonLd(), ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])]);
     return () => {
       /* leave last page tags; next route overwrites */
     };
@@ -81,19 +82,8 @@ export function useSeo({ title, description, path, type = 'website', image, noin
 
 export function orgJsonLd() {
   return {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'SortsToolStack',
-    url: 'https://sortstoolstack.in/',
-    email: 'sortssupport@gmail.com',
+    ...createOrganizationJsonLd(routeUrl('/contact')),
     logo: absoluteUrl('/favicon.svg'),
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'customer support',
-      email: 'sortssupport@gmail.com',
-      url: routeUrl('/contact'),
-    },
-    sameAs: ['https://www.instagram.com/sortstoolstack.in/'],
   };
 }
 

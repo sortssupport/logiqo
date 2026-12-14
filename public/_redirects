@@ -1,2 +1,13 @@
 /sitemap.xml /sitemap-index.xml 301
+/games /games/ 301
+/games/:slug /games/:slug/ 301
+/category/:slug /category/:slug/ 301
+/about /about/ 301
+/contact /contact/ 301
+/privacy-policy /privacy-policy/ 301
+/terms-and-conditions /terms-and-conditions/ 301
+/disclaimer /disclaimer/ 301
+/privacy /privacy-policy/ 301
+/terms /terms-and-conditions/ 301
+/terms-of-service /terms-and-conditions/ 301
 /* /index.html 200

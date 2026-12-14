@@ -23,7 +23,7 @@ export default function PrivacyPolicy() {
         <span>Privacy Policy</span>
       </nav>
       <h1>Privacy Policy</h1>
-      <p className="muted">Last updated: 10 December 2026</p>
+      <p className="muted">Last updated: 14 December 2026</p>
 
       <h2>Overview</h2>
       <p>

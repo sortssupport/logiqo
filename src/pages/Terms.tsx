@@ -23,7 +23,7 @@ export default function Terms() {
         <span>Terms and Conditions</span>
       </nav>
       <h1>Terms and Conditions</h1>
-      <p className="muted">Last updated: 10 December 2026</p>
+      <p className="muted">Last updated: 14 December 2026</p>
       <p>
         These terms govern access to Logiqo, a free browser-games service from SORTS ToolStack. Please read them before using the
         games. The Privacy Policy explains data and advertising practices separately.

@@ -4,6 +4,7 @@ import { FooterAd } from './ads/AdUnit';
 import { ConsentBanner } from './components/ConsentBanner';
 import { EcosystemLinks } from './components/EcosystemLinks';
 import { CATEGORIES, categoryPath, slugToCategory } from './games/meta';
+import { CONTACT_EMAIL } from './lib/site';
 import About from './pages/About';
 import CategoryPage from './pages/CategoryPage';
 import Contact from './pages/Contact';
@@ -173,7 +174,8 @@ export default function App() {
           <EcosystemLinks />
           <p className="footer-note">
             Every game runs locally in your browser. Scores live only in memory and reset when you close the tab. Advertising may use
-            cookies when AdSense is configured — see Privacy.
+            cookies when AdSense is configured — see Privacy. Questions? Email{' '}
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
           </p>
         </div>
       </footer>

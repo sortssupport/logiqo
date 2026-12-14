@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { GAMES } from '../src/games/meta';
 import { loaders } from '../src/games/registry';
 import { getGameSeo } from '../src/data/seoContent';
+import { organizationJsonLd, SORTS_PROPERTIES } from '../src/data/ecosystem';
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((f) => {
@@ -62,6 +63,35 @@ describe('project constraints', () => {
     }
     expect(titles.size).toBe(50);
     expect(intros.size).toBe(50);
+  });
+
+  it('every game guide has substantive copy and four or five specific FAQs', () => {
+    for (const game of GAMES) {
+      const seo = getGameSeo(game.slug);
+      const words = [
+        seo.intro,
+        ...seo.howToPlay,
+        seo.controls,
+        ...seo.rules,
+        ...seo.tips,
+        ...seo.faqs.flatMap(({ q, a }) => [q, a]),
+        ...(seo.deepDive ?? []),
+      ]
+        .join(' ')
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      expect(words.length, game.slug).toBeGreaterThanOrEqual(650);
+      expect(seo.faqs.length, game.slug).toBeGreaterThanOrEqual(4);
+      expect(seo.faqs.length, game.slug).toBeLessThanOrEqual(5);
+    }
+  });
+
+  it('publishes the eight SORTS properties in organization data', () => {
+    expect(SORTS_PROPERTIES).toHaveLength(8);
+    const org = organizationJsonLd('https://logiqo.sortstoolstack.in/contact/');
+    expect(org.sameAs).toContain('https://www.instagram.com/sortstoolstack.in/');
+    expect(org.hasPart.map((site) => site.url)).toEqual(SORTS_PROPERTIES.map((site) => site.url));
   });
 
   it('every game module loads and default-exports a component', async () => {

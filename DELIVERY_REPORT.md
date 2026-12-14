@@ -1,7 +1,7 @@
 # Logiqo — SEO + AdSense + Responsive Delivery Report
 
 Date: 14 December 2026
-Build: `npm run typecheck` · `npm test` (90 passed) · `npm run build` — success
+Build: `npm run typecheck` · `npm test` (92 passed) · `npm run build` — success
 
 ## 1. SEO implementation report
 
@@ -19,6 +19,9 @@ Build: `npm run typecheck` · `npm test` (90 passed) · `npm run build` — succ
 - The retired `/sitemap.xml` path permanently redirects to `/sitemap-index.xml`.
 - Both sitemap XML files receive `X-Robots-Tag: noindex` and one-hour public caching from Cloudflare Pages `_headers`.
 - `dist/robots.txt`: allows `/`, `/sitemap-index.xml`, and `/sitemap-0.xml`; disallows `/404`; contains only the absolute sitemap-index URL from `SITE_URL` / `VITE_SITE_URL`.
+- All 50 game pages, five category pages, and the game catalogue have at least 650 visible main-content words, unique page metadata, a self-referencing canonical matching `og:url`, and FAQs synchronized with their `FAQPage` structured data.
+- Every static route includes the contact/social/ecosystem footer; Organization JSON-LD lists all eight SORTS properties and the official Instagram profile.
+- Cloudflare Pages redirects slashless game/category/trust paths to their canonical trailing-slash URL in one hop.
 - Default origin: `https://logiqo.sortstoolstack.in`; override through `SITE_URL` / `VITE_SITE_URL` when needed.
 - Build pre-renders route-specific metadata and JSON-LD to homepage, game, category, legal, and `404.html` outputs.
 
@@ -111,8 +114,7 @@ Build: `npm run typecheck` · `npm test` (90 passed) · `npm run build` — succ
 
 ## 14. Outstanding issues
 
-1. Set production `VITE_SITE_URL` / `SITE_URL` and contact email.
-2. Add real AdSense client + slot IDs when approved — ads stay inert until then.
-3. Physical device QA and PageSpeed field data not run in this pass (CSS/responsive + prior game automation baseline).
-4. Route-specific metadata is available in static HTML; page body still hydrates client-side.
-5. Typing-test and similar keyboard-first games still prefer a physical keyboard on phones (on-screen OS keyboard works where the game accepts text input).
+1. Add approved AdSense publisher/client and slot IDs — ads intentionally stay inert until configured.
+2. Physical device QA and PageSpeed field data not run in this pass (CSS/responsive + prior game automation baseline).
+3. Route-specific metadata and substantive guide content are available in static HTML; the interactive app hydrates client-side.
+4. Typing-test and similar keyboard-first games still prefer a physical keyboard on phones (on-screen OS keyboard works where the game accepts text input).

@@ -35,7 +35,7 @@ describe('game SEO content', () => {
       guideParagraphs.push(...content.deepDive!.map((text) => ({ slug: game.slug, text })));
       const wordCount = visibleGuideText(content).trim().split(/\s+/).length;
       expect(wordCount, `${game.slug} visible guide words`).toBeGreaterThanOrEqual(450);
-      expect(wordCount, `${game.slug} visible guide words`).toBeLessThanOrEqual(650);
+      expect(wordCount, `${game.slug} visible guide words`).toBeLessThanOrEqual(900);
       const signature = content.intro.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
       expect(guideSignatures.has(signature), `${game.slug} unique overview`).toBe(false);
       guideSignatures.add(signature);

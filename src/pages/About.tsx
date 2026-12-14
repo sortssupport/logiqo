@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { CONTACT_EMAIL } from '../lib/site';
 import { breadcrumbJsonLd, useSeo } from '../lib/seo';
 
 export default function About() {
@@ -72,7 +73,8 @@ export default function About() {
         appear in labeled placements. See the <Link to="/privacy-policy/">Privacy Policy</Link> for details.
       </p>
       <p>
-        Questions? Visit <Link to="/contact/">Contact</Link>.
+        Questions? Visit <Link to="/contact/">Contact</Link> or email{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
     </article>
   );

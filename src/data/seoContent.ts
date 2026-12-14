@@ -1323,8 +1323,14 @@ function buildDeepDive(game: GameMeta, content: GameSeoContent): string[] {
     `For practical play, use ${content.tips.join(' ')}`,
     `Inputs supported by this game are ${content.controls}`,
   ].join(' ');
+  const workedExample = [
+    `Worked example for ${game.title}: begin a fresh round and follow the first instruction, “${content.howToPlay[0]}” Then continue with “${content.howToPlay[1] ?? content.howToPlay[0]}” rather than trying several unrelated actions at once.`,
+    `Apply the specific rule “${content.rules[0]}” to decide whether the move or answer is valid. For instance, if that condition is at risk, use this tactic: “${content.tips[0]}” This walkthrough uses the actual objective and advice for ${game.title}, so the next action follows from the board, prompt, or play state instead of a generic score target.`,
+    `Use ${content.controls} to make the input. After the game responds, check what changed and whether the rule was satisfied. For a second attempt, keep the same objective and adjust one decision using “${content.tips[1] ?? content.tips[0]}” This makes the comparison useful even when the game does not save progress between visits.`,
+  ].join(' ');
+  const reviewGuide = `A practical review for ${game.title} is to separate the decision from its result. Identify the exact moment that changed the round, then compare it with the rule “${content.rules[1] ?? content.rules[0]}” If the result was unexpected, reread the instruction “${content.howToPlay[2] ?? content.howToPlay[0]}” and try the same situation with one controlled change. Use the on-screen feedback, score, board, or answer explanation that this game provides; do not assume every game records a personal best or uses the same scoring formula. The goal is to understand this game’s cause and effect, not to make claims about performance outside Logiqo.`;
   const note = GAME_GUIDE_NOTES[game.slug];
-  return [categoryLens[game.category], sourceGuide, ...(note ? [note] : [])];
+  return [categoryLens[game.category], sourceGuide, `${note ?? ''} ${workedExample} ${reviewGuide}`.trim()];
 }
 
 function addGameSpecificFaqs(faqs: GameFaq[], game: GameMeta, content: GameSeoContent): GameFaq[] {
@@ -1367,7 +1373,7 @@ function fitDeepDive(content: GameSeoContent, faqs: GameFaq[], paragraphs: strin
     ...content.tips,
     ...faqs.flatMap(({ q, a }) => [q, a]),
   ].join(' ');
-  let remaining = 650 - wordCount(existingText);
+  let remaining = 760 - wordCount(existingText);
   const result: string[] = [];
 
   for (const paragraph of paragraphs) {
@@ -1375,12 +1381,12 @@ function fitDeepDive(content: GameSeoContent, faqs: GameFaq[], paragraphs: strin
     const sentences = paragraph.match(/[^.!?]+[.!?]+|[^.!?]+$/g) ?? [paragraph];
     for (const sentence of sentences) {
       const count = wordCount(sentence);
-      if (count > remaining) break;
       accepted.push(sentence.trim());
       remaining -= count;
+      if (remaining <= 0) break;
     }
     if (accepted.length) result.push(accepted.join(' '));
-    if (remaining <= 0 || accepted.length !== sentences.length) break;
+    if (remaining <= 0) break;
   }
   return result;
 }
