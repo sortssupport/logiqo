@@ -346,7 +346,7 @@ function seoFiles(): Plugin {
         { path: '/disclaimer', priority: '0.5' },
         { path: '/contact', priority: '0.5' },
       ];
-      const xml =
+      const sitemap =
         '<?xml version="1.0" encoding="UTF-8"?>\n' +
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         staticPages
@@ -356,11 +356,17 @@ function seoFiles(): Plugin {
           )
           .join('\n') +
         '\n</urlset>\n';
-      this.emitFile({ type: 'asset', fileName: 'sitemap-index.xml', source: xml });
+      const sitemapIndex =
+        '<?xml version="1.0" encoding="UTF-8"?>\n' +
+        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        `  <sitemap><loc>${SITE_URL}/sitemap-0.xml</loc><lastmod>${today}</lastmod></sitemap>\n` +
+        '</sitemapindex>\n';
+      this.emitFile({ type: 'asset', fileName: 'sitemap-0.xml', source: sitemap });
+      this.emitFile({ type: 'asset', fileName: 'sitemap-index.xml', source: sitemapIndex });
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
-        source: `User-agent: *\nAllow: /\nDisallow: /404\nSitemap: ${SITE_URL}/sitemap-index.xml\n`,
+        source: `User-agent: *\nAllow: /\nAllow: /sitemap-index.xml\nAllow: /sitemap-0.xml\nDisallow: /404\nSitemap: ${SITE_URL}/sitemap-index.xml\n`,
       });
       const adsTxt = ADSENSE_CLIENT
         ? `google.com, ${ADSENSE_CLIENT.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`

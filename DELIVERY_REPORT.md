@@ -1,7 +1,7 @@
 # Logiqo — SEO + AdSense + Responsive Delivery Report
 
-Date: 10 December 2026  
-Build: `npm run typecheck` · `npm test` (88 passed) · `npm run build` — success
+Date: 14 December 2026
+Build: `npm run typecheck` · `npm test` (90 passed) · `npm run build` — success
 
 ## 1. SEO implementation report
 
@@ -15,9 +15,10 @@ Build: `npm run typecheck` · `npm test` (88 passed) · `npm run build` — succ
 
 ## 2. Sitemap and robots.txt status
 
-- Build emits only `dist/sitemap-index.xml`, a valid sitemap `<urlset>` containing home, `/games`, 5 categories, 50 games, about, privacy, terms, disclaimer, and contact (**62 URLs**).
+- Build emits `dist/sitemap-index.xml` referencing `dist/sitemap-0.xml`, which contains a valid sitemap `<urlset>` with home, `/games`, 5 categories, 50 games, about, privacy, terms, disclaimer, and contact (**62 canonical URLs**).
 - The retired `/sitemap.xml` path permanently redirects to `/sitemap-index.xml`.
-- `dist/robots.txt`: `Allow: /`, `Disallow: /404`, Sitemap absolute URL from `SITE_URL` / `VITE_SITE_URL`.
+- Both sitemap XML files receive `X-Robots-Tag: noindex` and one-hour public caching from Cloudflare Pages `_headers`.
+- `dist/robots.txt`: allows `/`, `/sitemap-index.xml`, and `/sitemap-0.xml`; disallows `/404`; contains only the absolute sitemap-index URL from `SITE_URL` / `VITE_SITE_URL`.
 - Default origin: `https://logiqo.sortstoolstack.in`; override through `SITE_URL` / `VITE_SITE_URL` when needed.
 - Build pre-renders route-specific metadata and JSON-LD to homepage, game, category, legal, and `404.html` outputs.
 
