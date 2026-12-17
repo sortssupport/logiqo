@@ -1250,8 +1250,14 @@ function fitDescription(description: string, game: GameMeta): string {
     if (result.length >= 140) break;
     result += addition;
   }
-  if (result.length > 160) {
-    result = result.slice(0, 160).replace(/\s+\S*$/, '');
+  if (result.length > 155) {
+    const sliced = result.slice(0, 155);
+    const lastPeriod = sliced.lastIndexOf('.');
+    if (lastPeriod >= 120) {
+      result = sliced.slice(0, lastPeriod + 1);
+    } else {
+      result = `${sliced.slice(0, 154).replace(/\s+\S*$/, '').replace(/[.,;:!?-]+$/, '')}.`;
+    }
   }
   return result;
 }
